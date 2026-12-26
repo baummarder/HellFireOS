@@ -16,3 +16,6 @@ software running on it.
 HellFireOS is an early-stage project. This repository currently contains the
 project information and license; development details and build instructions
 will be added as the project progresses.
+
+For an overview of external projects used by HellFireOS, see
+[Used Projects](USED_PROJECTS.md).
