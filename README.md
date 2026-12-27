@@ -32,9 +32,10 @@ Technical documentation lives in [`docs/`](docs/):
 - [Third-party tools](docs/tools/third-party-tools.md) — external projects, licenses, and status
 
 External findings are attributed and labelled by evidence level throughout (**Verified** =
-published specification/documentation; **Reported** = community-reported findings;
-**Hypothesis** = untested explanation; **Unknown** = not yet established); unknowns are
-marked rather than guessed.
+published specification/documentation; **Community-reported** = findings reported by the
+community, not independently verified project results; **Experimental** = observed but not
+yet reproduced; **Hypothesis** = untested explanation; **Unknown** = not yet established;
+**Planned** = future work); unknowns are marked rather than guessed.
 
 ## Contributing
 
