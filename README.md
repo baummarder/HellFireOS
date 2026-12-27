@@ -13,9 +13,41 @@ software running on it.
 
 ## Project status
 
-HellFireOS is an early-stage project. This repository currently contains the
-project information and license; development details and build instructions
-will be added as the project progresses.
+HellFireOS is an early-stage research project. **No working custom OS, firmware
+image, or installable system exists yet.** Current work is device research and
+documentation: what the hardware is, how the stock Fire OS system behaves, and
+what stands between this device and an alternative operating system. See the
+[roadmap](ROADMAP.md) for stages and honest statuses.
 
-For an overview of external projects used by HellFireOS, see
+## Documentation
+
+Technical documentation lives in [`docs/`](docs/):
+
+- [Device profile — `bueller`](docs/device/bueller.md) — sourced hardware specifications
+- [Stock Fire OS guide](docs/guides/stock-fire-os.md) — temporary root, debloating, and
+  launcher research on the original Amazon system (separate from HellFireOS itself)
+- Research notes: [hardware](docs/research/hardware.md) ·
+  [firmware](docs/research/firmware.md) · [boot process](docs/research/boot-process.md)
+- [Architecture](docs/architecture/hellfireos-architecture.md) — constraints and open questions
+- [Third-party tools](docs/tools/third-party-tools.md) — external projects, licenses, and status
+
+External findings are attributed and labelled by evidence level throughout (**Verified** =
+published specification/documentation; **Reported** = community-reported findings;
+**Hypothesis** = untested explanation; **Unknown** = not yet established); unknowns are
+marked rather than guessed.
+
+## Contributing
+
+Issues and pull requests are welcome. Please read the documentation above first, keep
+claims sourced, and open an issue before large changes. Research involving security
+findings should follow the boundaries in the stock Fire OS guide and be reported
+responsibly.
+
+For an overview of external projects researched for HellFireOS, see
 [Used Projects](USED_PROJECTS.md).
+
+## License
+
+HellFireOS is licensed under the **Apache License 2.0** — see [LICENSE](LICENSE).
+Third-party components keep their own licenses; see
+[Third-party tools](docs/tools/third-party-tools.md).
