@@ -1,86 +1,198 @@
 #!/usr/bin/env python3
-"""Debian trixie armhf minimal-rootfs size census (metadata estimates).
+"""Estimate Debian armhf package dependency closures from a Packages.gz index.
 
-Parses a Packages.gz index, resolves dependency closure for two seed
-profiles (first available alternative wins; virtuals via Provides),
-and reports download (Size) and installed (Installed-Size) totals.
-Estimates only -- not an installed-filesystem measurement.
+This is deliberately a transparent metadata estimator, not a replacement for
+APT/dpkg. It parses Debian control continuation lines, filters armhf/all
+packages, follows Depends and Pre-Depends, and resolves virtual Provides
+deterministically. Version constraints are parsed away (not evaluated), and
+Recommends/Suggests are excluded. Use a real debootstrap/mmdebstrap run for a
+release-quality rootfs size.
 """
+from __future__ import annotations
+
+import argparse
 import gzip
 import re
 import sys
-from collections import deque
+from collections import defaultdict, deque
+from pathlib import Path
 
-IDX = sys.argv[1]
-text = gzip.open(IDX, "rt", encoding="utf-8", errors="replace").read()
-pkgs = {}
-provides = {}
-for block in text.split("\n\n"):
-    mname = re.search(r"(?m)^Package: (.+)$", block)
-    if not mname:
-        continue
-    name = mname.group(1).strip()
-    def field(f, default=""):
-        m = re.search(rf"(?m)^{f}: (.+)$", block)
-        return m.group(1).strip() if m else default
-    pkgs[name] = {
-        "version": field("Version"),
-        "size": int(field("Size", "0") or 0),
-        "installed": int(field("Installed-Size", "0") or 0),
-        "depends": field("Depends") + "," + field("Pre-Depends"),
-        "essential": field("Essential") == "yes",
-    }
-    for p in re.findall(r"[A-Za-z0-9][A-Za-z0-9+_.\-]*", field("Provides")):
-        provides.setdefault(p, name)
+PACKAGE_RE = re.compile(r"^[a-z0-9][a-z0-9+.-]*$")
+FIELD_RE = re.compile(r"^([A-Za-z0-9][A-Za-z0-9-]*):[ \t]*(.*)$")
+ARCH = "armhf"
 
-def clean(dep: str) -> str:
-    dep = re.sub(r"\(.*?\)", "", dep)          # version constraints
-    dep = re.sub(r"<[^>]*>", "", dep)          # build profiles
-    dep = dep.split(":")[0].strip()            # arch qualifiers
-    return dep.strip()
 
-def resolve(seeds):
-    seen, order, missing = set(), [], []
-    q = deque(seeds)
-    while q:
-        item = clean(q.popleft())
-        if not item or item in seen:
-            continue
-        if item not in pkgs:
-            if item in provides:
-                item = provides[item]
-            else:
-                missing.append(item); continue
-        if item in seen:
-            continue
-        seen.add(item); order.append(item)
-        for alt_group in pkgs[item]["depends"].split(","):
-            if not alt_group.strip():
+def parse_control(text: str):
+    """Yield Debian control paragraphs as dictionaries, joining folded fields."""
+    for paragraph in re.split(r"\n[ \t]*\n", text.strip()):
+        fields: dict[str, str] = {}
+        current: str | None = None
+        for line in paragraph.splitlines():
+            if line.startswith((" ", "\t")):
+                if current is not None:
+                    fields[current] += " " + line.strip()
                 continue
-            for alt in alt_group.split("|"):
-                a = clean(alt)
-                if a in pkgs or a in provides:
-                    q.append(a); break
-    return order, missing
+            match = FIELD_RE.match(line)
+            if match:
+                current = match.group(1)
+                fields[current] = match.group(2).strip()
+            else:
+                current = None
+        if fields:
+            yield fields
 
-essential = [n for n, p in pkgs.items() if p["essential"]]
-PROFILE_A = ["systemd-sysv", "apt", "e2fsprogs", "kmod", "udev", "login",
-             "passwd", "procps", "dash", "util-linux", "perl-base",
-             "debianutils", "base-files", "base-passwd", "libc6"]
-PROFILE_B_EXTRA = ["openssh-server", "wpasupplicant", "iw", "ca-certificates",
-                   "curl", "ethtool", "usbutils", "firmware-atheros", "bash", "sudo"]
 
-for label, seeds in [("PROFILE_A_minimal_base", PROFILE_A),
-                     ("PROFILE_B_appliance", PROFILE_A + PROFILE_B_EXTRA),
-                     ("ESSENTIAL_ONLY", essential)]:
-    order, missing = resolve(seeds)
-    dl = sum(pkgs[n]["size"] for n in order)
-    inst = sum(pkgs[n]["installed"] for n in order)
-    print(f"== {label}: {len(order)} packages, download={dl/1e6:.1f} MB, "
-          f"installed={inst/1024:.1f} MiB")
-    print("missing:", sorted(set(missing))[:20])
-    if label.startswith("PROFILE"):
-        print("packages:", ", ".join(sorted(order)))
-for probe in ("firmware-atheros", "firmware-linux", "atheros-firmware"):
-    print(probe, "present" if probe in pkgs else "ABSENT",
-          pkgs.get(probe, {}).get("version", ""))
+def split_top_level(value: str, separator: str) -> list[str]:
+    """Split a dependency field while respecting parentheses and brackets."""
+    parts, start, depth_paren, depth_bracket = [], 0, 0, 0
+    for index, char in enumerate(value):
+        if char == "(":
+            depth_paren += 1
+        elif char == ")" and depth_paren:
+            depth_paren -= 1
+        elif char == "[":
+            depth_bracket += 1
+        elif char == "]" and depth_bracket:
+            depth_bracket -= 1
+        elif char == separator and depth_paren == 0 and depth_bracket == 0:
+            parts.append(value[start:index].strip())
+            start = index + 1
+    parts.append(value[start:].strip())
+    return [part for part in parts if part]
+
+
+def package_name(alternative: str) -> str | None:
+    """Extract a package name; version and architecture qualifiers are metadata."""
+    alternative = re.sub(r"\([^)]*\)", "", alternative)
+    alternative = re.sub(r"\[[^]]*\]", "", alternative)
+    alternative = re.sub(r"<[^>]*>", "", alternative)
+    token = alternative.strip().split()[0] if alternative.strip() else ""
+    token = token.split(":", 1)[0]
+    return token if PACKAGE_RE.fullmatch(token) else None
+
+
+def load_index(index_path: Path):
+    opener = gzip.open if index_path.suffix == ".gz" else open
+    with opener(index_path, "rt", encoding="utf-8", errors="replace") as stream:
+        raw = stream.read()
+
+    packages: dict[str, dict[str, object]] = {}
+    providers: dict[str, list[str]] = defaultdict(list)
+    for fields in parse_control(raw):
+        name = fields.get("Package", "")
+        architecture = fields.get("Architecture", "")
+        if not name or architecture not in (ARCH, "all"):
+            continue
+        try:
+            size = int(fields.get("Size", "0"))
+            installed = int(fields.get("Installed-Size", "0"))
+        except ValueError:
+            print(f"warning: invalid size metadata for {name}; treating as zero", file=sys.stderr)
+            size = installed = 0
+
+        packages[name] = {
+            "size": size,
+            "installed": installed,
+            "essential": fields.get("Essential", "").lower() == "yes",
+            "depends": fields.get("Depends", ""),
+            "pre_depends": fields.get("Pre-Depends", ""),
+        }
+        for provided in split_top_level(fields.get("Provides", ""), ","):
+            virtual_name = package_name(provided)
+            if virtual_name:
+                providers[virtual_name].append(name)
+
+    for candidates in providers.values():
+        candidates.sort()
+    return packages, providers
+
+
+def resolve(seeds: list[str], packages, providers):
+    seen: set[str] = set()
+    order: list[str] = []
+    missing: list[str] = []
+    queue = deque(seeds)
+
+    while queue:
+        requested = queue.popleft()
+        if requested in seen:
+            continue
+        if requested not in packages:
+            candidates = providers.get(requested, [])
+            if not candidates:
+                missing.append(requested)
+                continue
+            requested = candidates[0]
+        if requested in seen:
+            continue
+
+        seen.add(requested)
+        order.append(requested)
+        metadata = packages[requested]
+        dependency_fields = [metadata["pre_depends"], metadata["depends"]]
+        for field in dependency_fields:
+            for group in split_top_level(str(field), ","):
+                alternatives = split_top_level(group, "|")
+                chosen = None
+                for alternative in alternatives:
+                    name = package_name(alternative)
+                    if name in packages or name in providers:
+                        chosen = name
+                        break
+                if chosen is None:
+                    missing.append(" | ".join(alternatives))
+                else:
+                    queue.append(chosen)
+
+    return order, sorted(set(missing))
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("index", type=Path, help="Debian Packages or Packages.gz index")
+    args = parser.parse_args()
+    if not args.index.is_file():
+        parser.error(f"index does not exist: {args.index}")
+
+    packages, providers = load_index(args.index)
+    if not packages:
+        parser.error("no armhf/all package records found in index")
+
+    essential = sorted(name for name, metadata in packages.items() if metadata["essential"])
+    profile_a = [
+        "systemd-sysv", "apt", "e2fsprogs", "kmod", "udev", "login",
+        "passwd", "procps", "dash", "util-linux", "perl-base",
+        "debianutils", "base-files", "base-passwd", "libc6",
+    ]
+    profile_b_extra = [
+        "openssh-server", "wpasupplicant", "iw", "ca-certificates",
+        "curl", "ethtool", "usbutils", "firmware-atheros", "bash", "sudo",
+    ]
+
+    print(f"index: {args.index}")
+    print(f"eligible package records: {len(packages)} (Architecture: armhf/all)")
+    for label, seeds in (
+        ("PROFILE_A_minimal_base", profile_a),
+        ("PROFILE_B_appliance", profile_a + profile_b_extra),
+        ("ESSENTIAL_ONLY", essential),
+    ):
+        order, missing = resolve(seeds, packages, providers)
+        download = sum(int(packages[name]["size"]) for name in order)
+        installed = sum(int(packages[name]["installed"]) for name in order)
+        print(
+            f"== {label}: {len(order)} packages, "
+            f"download={download / 1_000_000:.1f} MB, "
+            f"installed={installed / 1024:.1f} MiB"
+        )
+        print("missing:", ", ".join(missing) if missing else "none")
+        if label.startswith("PROFILE"):
+            print("packages:", ", ".join(sorted(order)))
+
+    print("resolution limits: version constraints are not evaluated; "
+          "first available alternative/provider wins; Recommends are excluded.")
+    print("for authoritative results, compare with debootstrap/mmdebstrap + dpkg.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
