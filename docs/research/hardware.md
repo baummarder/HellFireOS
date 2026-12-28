@@ -30,9 +30,9 @@ them.
     board under a mainline kernel. *Unknown.*
 - **Pre-Treble Android base.** Fire OS 5.2.7.4 is Android 5.1.1 (API 22). Amazon's developer
   documentation lists the 1st Gen Fire TV (model `AFTB`) at Android API level 22 / Fire OS 5.
-  *Verified — Amazon Developer, Fire OS overview.* There is no Treble vendor split and no
-  official LineageOS `bueller` build (reported by the toolkit's compatibility notes), so "just
-  flash a generic image" is not an option. *Verified (Android level) / Reported (no LineageOS build).*
+  *Verified — Amazon Developer, Fire OS overview.* The toolkit README states that there is no
+  official LineageOS Bueller build, so "just flash a generic image" is not an option.
+  *Verified (Android level and README statement).*
 - **Remote input.** The stock remote pairs over Bluetooth 4.0; input handling for an
   alternative system must be investigated. *Research question — not yet investigated.*
 
@@ -44,8 +44,9 @@ them.
 - Which peripherals (HDMI-CEC, USB devices, game controllers) the stock kernel exposes,
   as a baseline for driver work.
 - Whether a mainline or community kernel tree boots on this exact board. The postmarketOS
-  device table lists `amazon-bueller` (Snapdragon 600 / APQ8064, armv7), but its status column
-  is marked "No" and I could not confirm what that column means. *Unverified lead.*
+  device category lists `amazon-bueller` with the column **"Booting" marked "No"**
+  (**Verified**: postmarketOS does not boot on this device yet). Community wiki notes reference a
+  `firetv-drm` kernel branch, which is unverified. *Open lead.*
 
 ## Method rule
 

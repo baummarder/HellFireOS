@@ -7,7 +7,7 @@ specification/documentation), *Reported* (community/tooling findings), or *Unkno
 ## What can be stated today
 
 - The device runs a locked historical boot chain (Qualcomm APQ8064 platform, Android
-  5.1.1 base). **Reported** — toolkit compatibility notes.
+  5.1.1 base). **Reported** — toolkit compatibility notes and toolkit README.
 - Historical public unlock work targeted old bootloader generations (e.g. the
   `firetv_bootloader_unlock` project linked by the toolkit, and bootloader-unlock threads from
   2014–2016 on XDA). **Reported.**
@@ -17,8 +17,10 @@ specification/documentation), *Reported* (community/tooling findings), or *Unkno
   newer cannot be downgraded again. **Reported** — the mechanism and the exact fuse behaviour have
   not been checked against a primary source (Amazon documentation or hardware analysis).
 - **Last downgradable stock build (Reported).** Several 2014–2015 reports name
-  `51.1.4.0` as the last stock build without that eFuse. The build strings differ slightly between
-  sources (`514006420` and `514005520`); the difference is not resolved here.
+  `51.1.4.0` as the last stock build without that eFuse. Two distinct 51.1.4.0 builds exist:
+  `51.1.4.0_user_514006420` and `51.1.4.0_user_514005520`. The second is not a typo. AFTVnews
+  reporting describes it as not XBMC-compatible and recommends the `514006420` build. **Reported**
+  — which of the two builds the eFuse rule applies to is not settled from the sources.
 - **Unlockable bootloader generation (Reported).** The 2014–2016 unlock work targets bootloader
   generation `51.1.0.2`. Those threads describe loading an older bootloader onto a device that has
   already run 51.1.4.1 or newer as harmful, because the eFuse then blocks the old bootloader. This
@@ -47,6 +49,7 @@ specification/documentation), *Reported* (community/tooling findings), or *Unkno
    images for this build circulate from trustworthy sources.
 5. Whether community kernel work boots on comparable hardware or only on paper. The freedreno wiki
    mentions a `firetv-drm` kernel branch and a `bueller` defconfig. Neither has been verified here.
+   postmarketOS lists the device as not booting ("Booting: No").
 6. Debug access. Community notes mention a debug UART at 1.8 V logic level. Whether this UART is
    present and usable on current revisions is **unknown**; this document does not describe how to
    reach it.
@@ -60,9 +63,11 @@ themselves record bricked devices from this exact kind of attempt.
 
 ## Sources
 
-- Toolkit compatibility notes (unlock history, EDL/fastboot test, eMMC note):
+- Toolkit README (tested firmware, boundaries, LineageOS statement):
+  <https://github.com/Delitants/firetv-bueller-toolkit/blob/main/README.md>
+- Toolkit compatibility notes (unlock history, EDL/fastboot test, eMMC note; file not located in
+  this research pass, so claims remain *Reported*):
   <https://github.com/Delitants/firetv-bueller-toolkit/blob/main/docs/compatibility.md>
-  (not re-read in this pass; claims remain *Reported*)
 - eFuse explanation, 51.1.4.1 (AFTVnews, 2015):
   <https://www.aftvnews.com/amazon-fire-tvs-efuse-explained-rooted-devices-not-at-risk-of-bricking/>
 - Firmware/eFuse reporting (SlashGear, 2015):
@@ -71,9 +76,11 @@ themselves record bricked devices from this exact kind of attempt.
   <https://xdaforums.com/t/firetv-1-bueller-full-bootloader-unlock.3031867/>
 - Prerooted stock images thread, which discusses the 51.1.4.1 eFuse (XDA):
   <https://xdaforums.com/t/firetv-1-bueller-prerooted-stock-images-5-2-7-3_r1.2882337/>
+- AFTVnews, 51.1.4.0 build variants (2014):
+  <https://www.aftvnews.com/?p=2567>
 - Historical unlock project referenced by the toolkit:
   <https://github.com/rhcp011235/firetv_bootloader_unlock>
-- postmarketOS bueller notes (research lead):
-  <https://wiki.postmarketos.org/wiki/Amazon_Fire_TV_%28amazon-bueller%29>
+- postmarketOS device category ("Booting" column):
+  <https://wiki.postmarketos.org/wiki/Category:Amazon>
 - freedreno community wiki, Fire TV page (kernel and hardware lead, unverified):
   <https://github.com/freedreno/freedreno/wiki/FireTV>
