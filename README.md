@@ -13,9 +13,9 @@ software running on it.
 
 ## Project status
 
-HellFireOS is an early-stage research project. **No working custom OS, firmware
-image, or installable system exists yet.** Current work is device research and
-documentation: what the hardware is, how the stock Fire OS system behaves, and
+HellFireOS is an early-stage research project and is **In Development**. **No working custom OS, firmware
+image, or installable system exists yet.** Current work is device research, firmware analysis,
+and kernel bring-up: what the hardware is, how the stock Fire OS system behaves, and
 what stands between this device and an alternative operating system. See the
 [roadmap](ROADMAP.md) for stages and honest statuses.
 
@@ -38,10 +38,7 @@ Technical documentation lives in [`docs/`](docs/):
   [Signing safety case](docs/research/signing-safety-case.md) ·
   [Fuse-readability study](docs/research/fuse-readability-study.md) ·
   [Board wiring evidence](docs/research/board-wiring-evidence.md) — Phase-3 paper studies
-- [Architecture](docs/architecture/hellfireos-architecture.md) — constraints and open questions
-<<<<<<< Updated upstream
 - [OS paths](docs/architecture/os-paths.md) — Android-based, mainline-Linux, and stock-based options compared
-=======
 - [System overview](docs/architecture/system-overview.md) — HellFireOS (Android) +
   HellFireCFW (Linux) as separate projects on a shared hardware foundation ·
   [Android](docs/architecture/hellfireos-android-architecture.md) ·
@@ -49,7 +46,7 @@ Technical documentation lives in [`docs/`](docs/):
   [Shared hardware](docs/architecture/shared-hardware-foundation.md) ·
   [Kernel strategy](docs/architecture/kernel-interface-strategy.md) ·
   [Build infrastructure](docs/architecture/build-infrastructure.md)
->>>>>>> Stashed changes
+- [Architecture](docs/architecture/hellfireos-architecture.md) — constraints and open questions
 - [Third-party tools](docs/tools/third-party-tools.md) — external projects, licenses, and status
 
 External findings are attributed and labelled by evidence level throughout (**Verified** =
