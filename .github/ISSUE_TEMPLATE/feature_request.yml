@@ -1,0 +1,53 @@
+name: Research or feature proposal
+description: Propose a repository improvement or a new host-side research task.
+title: "[Proposal]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        HellFireOS and HellFireCFW are early-stage and separate projects. Device work remains gated by G1/G2/G3.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or research question
+      description: What limitation or unanswered question would this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed approach
+      description: Describe the change or research approach.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Project area
+      options:
+        - HellFireOS (Android)
+        - HellFireCFW (Linux)
+        - Shared hardware research
+        - Build tooling and CI
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Supporting evidence
+      description: Link sources, existing issues, relevant files, or reproducible observations.
+  - type: textarea
+    id: risks
+    attributes:
+      label: Risks and constraints
+      description: Note licensing, safety, hardware, maintenance, or compatibility concerns.
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: This proposal does not assume boot acceptance, board wiring, or recovery readiness that has not been demonstrated.
+          required: true
