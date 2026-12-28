@@ -19,6 +19,14 @@ and kernel bring-up: what the hardware is, how the stock Fire OS system behaves,
 what stands between this device and an alternative operating system. See the
 [roadmap](ROADMAP.md) for stages and honest statuses.
 
+
+## Community and contributions
+
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Contributing guide](CONTRIBUTING.md) — documentation, research, tests, and safety boundaries
+- [Security policy](SECURITY.md) — private vulnerability reporting
+- [Issue templates](.github/ISSUE_TEMPLATE/) and [pull request template](.github/PULL_REQUEST_TEMPLATE.md)
+
 ## Documentation
 
 Technical documentation lives in [`docs/`](docs/):
