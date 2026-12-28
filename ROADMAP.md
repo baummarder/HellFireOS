@@ -1,25 +1,35 @@
 # HellFireOS Roadmap
 
-Realistic stages from research to a usable system. Statuses are honest: **nothing on this
-roadmap is completed** beyond the documentation created alongside it. A stage moves only
-when its exit questions are answered from verifiable sources.
+Realistic stages from research to a usable system. Host-side tooling and kernel
+compilation are real milestones, but **no custom OS has booted on `bueller`** and
+no installable system exists. A stage advances only when its exit questions are
+answered with reproducible evidence.
 
 | Stage | Status | Exit criteria / open questions |
 | --- | --- | --- |
-| 1. Device research & documentation | In progress | Device profile with sourced specs; remaining unknowns tracked (revisions, partition layout) |
-| 2. Boot process & firmware analysis | In progress (exit criteria unmet) | Partition layout (2014 single-unit table Reported; 5.2.7.4/revision layout open), signing/acceptance path, rollback/fuse state answered from primary sources — see [boot process research](docs/research/boot-process.md), [development status](docs/research/DEVELOPMENT_STATUS.md), and [boot safety gates](docs/research/BOOT_SAFETY_GATES.md) (G1 NOT PASSED) |
-| 3. Development environment | In progress (host kernel build reproduced) | Reproducible host setup: `scripts/build-kernel.sh` builds generic + Bueller-targeted v6.6 kernels/DTBs with clang (see [kernel bring-up](docs/research/bueller-kernel-bringup.md)); clean-environment rerun still to document |
-| 4. Kernel & driver research | In progress (Phase 1: Bueller config + DTS skeleton compile) | APQ8064/Adreno 320 support surveyed; Bueller config fragment (ath6kl_usb/atl1c/pcie-qcom delta) and DTS skeleton compile (see [kernel bring-up](docs/research/bueller-kernel-bringup.md) hardware matrix); input/HDMI board wiring, BT transport, audio machine still open |
-| 5. Initial boot experiments | Planned | Blocked by stages 2–4 and gates G1 (boot acceptance), G2 (board description), G3 (recovery guarantee) — see [next steps](docs/research/NEXT_STEPS.md); any experiment documented with recovery path first |
-| 6. Hardware support | Planned | Display, remote/input, networking, audio working under the chosen approach — per-project designs in [system overview](docs/architecture/system-overview.md) (HellFireOS/Android and HellFireCFW/Linux remain separate) |
-| 7. First usable system | Planned | Daily-usable basics (boot, input, display, apps) on a sacrificial test unit |
-| 8. Long-term development | Planned | Updates, documentation, and community maintenance processes |
+| 1. Device research & documentation | In progress | Device profile and component inventory documented; board revisions and current partition layout remain unknown. |
+| 2. Boot process & firmware analysis | In progress (exit criteria unmet) | Boot acceptance, signing path, rollback/fuse state, and current partition layout need primary-source evidence. G1 remains NOT PASSED; see [boot safety gates](docs/research/BOOT_SAFETY_GATES.md). |
+| 3. Development environment | Host build tooling implemented; clean-environment reproducibility open | `scripts/build-kernel.sh` builds generic and Bueller-targeted v6.6 kernel/DTB outputs on the host. A clean-environment rerun remains outstanding; zImage bit-for-bit reproducibility is not yet proven. |
+| 4. Kernel & driver research | Host-side kernel bring-up and Phase-5 feasibility research completed | Bueller config fragment and DTS skeleton compile on host. Vendor blob inventory, Debian armhf census tooling, and kernel reproducibility analysis exist. Board wiring, BT transport, audio machine, and real hardware support remain open. |
+| 5. Initial boot experiments | Planned — strictly gated | No device experiment until G1 (boot acceptance), G2 (board description), and G3 (recovery guarantee) are all passed and reviewed. |
+| 6. Hardware support | Planned | Display, remote/input, networking, and audio working under the eventual chosen approach. HellFireOS/Android and HellFireCFW/Linux remain separate projects on shared hardware research. |
+| 7. First usable system | Planned | Daily-usable basics (boot, input, display, apps/media) on a sacrificial test unit, with a reproducible build and recovery plan. |
+| 8. Long-term development | Planned | Updates, security maintenance, documentation, and community processes. |
+
+## Phase terminology
+
+“Phase 5 host feasibility” in the research reports is an internal research
+milestone (vendor-blob inventory, kernel reproducibility, and Debian package
+census). It is **not** Roadmap Stage 5, which means initial device boot
+experiments and remains blocked by G1/G2/G3.
 
 ## Principles
 
-- **No stage skipping.** Flashing/boot experiments before stage 2 answers would risk
-  permanently bricking fused devices.
-- **Evidence before claims.** Each stage's findings enter `docs/` with sources and
-  evidence labels, following the levels used across this repository.
-- **Original firmware first.** Recovery options are preserved before experiments; see the
-  [stock Fire OS guide](docs/guides/stock-fire-os.md) for today's surrounding research.
+- **No stage skipping.** No flashing, boot, downgrade, unlock, eFuse, fastboot/EDL,
+  or repartitioning experiments while the safety gates remain unmet.
+- **Evidence before claims.** Host compilation proves that an artifact builds,
+  not that it works on the target board.
+- **Original firmware stays private.** Publish hashes, inventories, and analysis;
+  never commit or distribute proprietary firmware, blobs, or APKs.
+- **Separate projects stay separate.** HellFireOS targets Android; HellFireCFW
+  targets Linux. Shared hardware work does not merge their userspaces.
