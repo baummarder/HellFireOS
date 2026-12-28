@@ -9,43 +9,71 @@ specification/documentation), *Reported* (community/tooling findings), or *Unkno
 - The device runs a locked historical boot chain (Qualcomm APQ8064 platform, Android
   5.1.1 base). **Reported** — toolkit compatibility notes.
 - Historical public unlock work targeted old bootloader generations (e.g. the
-  `firetv_bootloader_unlock` project linked by the toolkit). **Reported.**
-- Reports indicate Amazon's 51.1.4.1 update permanently closed a downgrade route by
-  programming an eFuse, and the toolkit's tested unit is much newer than the unlockable
-  generations. **Reported, unverified by HellFireOS** — until someone documents the fuse
-  state and version mapping from primary sources, treat downgrade/unlock assumptions as unsafe.
-- On the toolkit's tested unit, `adb reboot edl` only rebooted to normal Lab126 USB ADB;
-  no usable fastboot or EDL flashing interface was established. **Reported.**
-- eMMC chip-off/ISP access has been documented by hardware hackers, but it is invasive and
-  does not by itself produce a compatible ROM or safely undo a fused bootloader policy.
+  `firetv_bootloader_unlock` project linked by the toolkit, and bootloader-unlock threads from
+  2014–2016 on XDA). **Reported.**
+- **Downgrade barrier (eFuse).** Community reporting from 2014–2015 (AFTVnews, SlashGear, XDA)
+  describes stock Fire OS **51.1.4.1** as the update that added a kernel service which blows an
+  eFuse when an older bootloader is used. Reporters describe the outcome as: stock 51.1.4.1 or
+  newer cannot be downgraded again. **Reported** — the mechanism and the exact fuse behaviour have
+  not been checked against a primary source (Amazon documentation or hardware analysis).
+- **Last downgradable stock build (Reported).** Several 2014–2015 reports name
+  `51.1.4.0` as the last stock build without that eFuse. The build strings differ slightly between
+  sources (`514006420` and `514005520`); the difference is not resolved here.
+- **Unlockable bootloader generation (Reported).** The 2014–2016 unlock work targets bootloader
+  generation `51.1.0.2`. Those threads describe loading an older bootloader onto a device that has
+  already run 51.1.4.1 or newer as harmful, because the eFuse then blocks the old bootloader. This
+  is the reason this document does not describe any such procedure.
+- **Tested unit.** The toolkit's tested unit runs Fire OS 5.2.7.4, which is newer than 51.1.4.1.
+  If that unit was ever updated from a 51.1.4.1-or-newer stock build, the eFuse condition is likely
+  present. *Hypothesis — unverified on hardware.*
+- On the toolkit's tested unit, `adb reboot edl` only rebooted to normal Lab126 USB ADB; no usable
+  fastboot or EDL flashing interface was established. **Reported.**
+- eMMC chip-off/ISP access has been documented by hardware hackers (2015 write-ups). It is invasive
+  and does not by itself produce a compatible ROM or safely undo a fused bootloader policy.
   **Reported.**
 
 ## Unknowns (the actual research backlog)
 
 1. Partition layout and sizes for Fire OS 5.2.7.4, and which partitions are writable at all
-   under the stock SELinux/bootloader policy.
-2. Bootloader versioning across hardware revisions; which units (if any) still match the
-   historical unlock generations, and how to identify them without risk.
-3. The exact role of `aboot` on this device and whether any signed-image acceptance path
-   exists for custom kernels/ramdisks.
-4. Recovery behavior: what the stock recovery can/cannot do on 5.2.7.4, and whether
-   recovery images for this build circulate from trustworthy sources.
-5. Whether community kernel work (e.g. postmarketOS device notes) boots on comparable
-   hardware or only on paper.
+   under the stock SELinux/bootloader policy. The freedreno community wiki page for Fire TV
+   describes a repartitioning approach for Linux installation; this is a lead only, and this
+   document does not reproduce it.
+2. Bootloader versioning across hardware revisions. Which units still match the historical unlock
+   generations, and how to identify them without risk. Whether the eFuse state can be read at all
+   without changing it is **unknown**.
+3. The exact role of `aboot` on this device and whether any signed-image acceptance path exists for
+   custom kernels/ramdisks.
+4. Recovery behaviour: what the stock recovery can and cannot do on 5.2.7.4, and whether recovery
+   images for this build circulate from trustworthy sources.
+5. Whether community kernel work boots on comparable hardware or only on paper. The freedreno wiki
+   mentions a `firetv-drm` kernel branch and a `bueller` defconfig. Neither has been verified here.
+6. Debug access. Community notes mention a debug UART at 1.8 V logic level. Whether this UART is
+   present and usable on current revisions is **unknown**; this document does not describe how to
+   reach it.
 
 ## Safety rule for this research area
 
 Until questions 1–4 are answered from primary sources, **no document in this repository
 will describe flashing, unlocking, or downgrading steps for `bueller`**. Wrong guesses here
-brick devices permanently (fused eFuses cannot be unburned).
+brick devices permanently (fused eFuses cannot be unburned). The 2014–2017 community reports
+themselves record bricked devices from this exact kind of attempt.
 
 ## Sources
 
 - Toolkit compatibility notes (unlock history, EDL/fastboot test, eMMC note):
   <https://github.com/Delitants/firetv-bueller-toolkit/blob/main/docs/compatibility.md>
-- Historical unlock project referenced there:
+  (not re-read in this pass; claims remain *Reported*)
+- eFuse explanation, 51.1.4.1 (AFTVnews, 2015):
+  <https://www.aftvnews.com/amazon-fire-tvs-efuse-explained-rooted-devices-not-at-risk-of-bricking/>
+- Firmware/eFuse reporting (SlashGear, 2015):
+  <https://www.slashgear.com/amazon-fire-tv-update-bricking-rooted-devices-05358586/>
+- Bootloader unlock thread for bueller (XDA):
+  <https://xdaforums.com/t/firetv-1-bueller-full-bootloader-unlock.3031867/>
+- Prerooted stock images thread, which discusses the 51.1.4.1 eFuse (XDA):
+  <https://xdaforums.com/t/firetv-1-bueller-prerooted-stock-images-5-2-7-3_r1.2882337/>
+- Historical unlock project referenced by the toolkit:
   <https://github.com/rhcp011235/firetv_bootloader_unlock>
 - postmarketOS bueller notes (research lead):
   <https://wiki.postmarketos.org/wiki/Amazon_Fire_TV_%28amazon-bueller%29>
-- XDA bueller development threads (historical TWRP/prerooted-image context; version-bound):
-  <https://xdaforums.com/fire-tv/development/>
+- freedreno community wiki, Fire TV page (kernel and hardware lead, unverified):
+  <https://github.com/freedreno/freedreno/wiki/FireTV>

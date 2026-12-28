@@ -13,15 +13,17 @@ understandable, repairable, and maintainable by its community. See the
 
 ## Confirmed constraints (with evidence)
 
-- **Locked historical boot chain.** Public unlock work targeted old bootloader
-  generations; newer units are reported fused against downgrade. (*Reported* — see
+- **Locked boot chain with a downgrade barrier.** Public unlock work targeted old bootloader
+  generations. Community reports describe stock 51.1.4.1 and newer as protected by an eFuse that
+  blocks older bootloaders. (*Reported* — see
   [boot process research](../research/boot-process.md).)
 - **No generic-image shortcut.** The device predates Project Treble, and no official
   LineageOS `bueller` build exists. CoreELEC targets Amlogic platforms, not this
-  Qualcomm APQ8064 device. (*Reported* — toolkit compatibility notes.)
+  Qualcomm APQ8064 device. (*Verified* Android API level 22 via Amazon Developer documentation;
+  *Reported* for the missing LineageOS build and the CoreELEC point — toolkit compatibility notes.)
 - **32-bit ARMv7 SoC** (Qualcomm APQ8064T, Krait 300, Adreno 320). Any kernel/userspace
-  plan must live within current upstream support for this platform generation.
-  (*Verified specs — device profile.*)
+  plan must live within current upstream support for this platform generation. The APQ8064
+  device tree exists in mainline Linux. (*Verified specs — device profile.*)
 - **Stock-system coupling.** Today the device boots Android 5.1.1 (Fire OS 5.2.7.4) and
   its boot completion depends on Amazon's HomeStarter/stock launcher. Any replacement
   must either satisfy or replace that coupling — currently an open question, not a design.
@@ -34,17 +36,23 @@ understandable, repairable, and maintainable by its community. See the
 2. **Upstream kernel on stock boot chain** — only viable if a signed or acceptance path
    for custom kernel/ramdisk exists on target units. *Status: blocked on research
    questions 1–4 in boot-process notes.*
-3. **Community kernel trees** (e.g. postmarketOS `amazon-bueller` work) as a hardware
-   support reference. *Status: lead to evaluate; compatibility unverified.*
+3. **Community kernel trees** (postmarketOS `amazon-bueller` work; a freedreno wiki page reports a
+   `firetv-drm` kernel branch and a `bueller` defconfig) as a hardware support reference.
+   *Status: leads to evaluate; compatibility unverified.*
 
 ## Research questions (in order)
 
 1. Partition layout, boot signing/acceptance, and rollback state on Fire OS 5.2.7.4 units.
-2. Which hardware revisions exist, and how bootloader generations map to them.
+   *Partly answered:* the eFuse downgrade barrier is reported from 2014–2015 sources (see
+   boot-process notes); the partition layout is still open.
+2. Which hardware revisions exist, and how bootloader generations map to them. *Open.*
 3. Kernel/driver availability for APQ8064 + Adreno 320 in current upstream/community trees.
-4. Input path: Bluetooth remote pairing and HDMI-CEC under a non-stock userspace.
-5. Display path: HDMI output modes and HDCP expectations for a replacement compositor.
-6. Update/recovery strategy that can never strand a user's only copy of original firmware.
+   *Partly answered:* Adreno 320 is an A3xx GPU; the Freedreno stack and the MSM DRM driver are
+   mainline; the APQ8064 device tree exists in mainline. Whether a working board configuration
+   exists is still open. See [hardware notes](../research/hardware.md).
+4. Input path: Bluetooth remote pairing and HDMI-CEC under a non-stock userspace. *Open.*
+5. Display path: HDMI output modes and HDCP expectations for a replacement compositor. *Open.*
+6. Update/recovery strategy that can never strand a user's only copy of original firmware. *Open.*
 
 ## Non-goals (for now)
 
