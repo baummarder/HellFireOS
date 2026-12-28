@@ -8,44 +8,41 @@ disagreement is stated.
 
 | Property | Value | Evidence |
 | --- | --- | --- |
-| Product | Amazon Fire TV, 1st generation (2014 tabletop box) | Verified — Wikipedia, citing Amazon launch reporting |
-| Codename | `bueller` (after Ferris Bueller from *Ferris Bueller's Day Off*) | Verified — Wikipedia |
-| Model (reported) | `CL1130`; `ro.product.model` = `AFTB`, `ro.product.device` = `bueller` | Verified — toolkit README (model `CL1130`, `AFTB`, codename `bueller`); `ro.product.device` Reported — toolkit tested unit |
-| Model identifier | `AFTB` (Fire TV 1st Gen, 2014) | Verified — Amazon Developer, Fire OS overview |
-| Announced / released | 12 April 2014 (US), US$99 | Verified — Wikipedia |
+| Product | Amazon Fire TV, 1st generation (2014 tabletop box) | Verified — Wikipedia (EN, DE), citing Amazon launch reporting |
+| Codename | `bueller` (after Ferris Bueller from *Ferris Bueller's Day Off*) | Verified — Wikipedia (EN, DE) |
+| Model | `CL1130` (box); `AFTB` (Android model identifier) | Verified — TechInfoDepot device table (`CL1130`), toolkit README (`CL1130`, `AFTB`, `bueller`); `AFTB` also verified by Amazon Developer Fire OS overview |
+| Announced / released | 12 April 2014 (US), US$99 | Verified — Wikipedia (EN, DE) |
 
 ## Hardware specifications
 
 | Component | Specification | Evidence |
 | --- | --- | --- |
-| SoC | Qualcomm Snapdragon 600, APQ8064T | Verified — Wikipedia infobox, citing published specifications |
-| CPU | Qualcomm Krait 300, quad-core, up to 1.7 GHz, 32-bit ARMv7 | Verified — Wikipedia; architecture also stated in the toolkit README |
-| GPU | Qualcomm Adreno 320 | Verified — Wikipedia |
-| RAM | 2 GB | Verified — Amazon Help, "Which Fire TV Device Do I Have?" (2 GB memory). Earlier entry: LPDDR2 type from Wikipedia (Verified). |
+| SoC | Qualcomm Snapdragon 600, APQ8064T | Verified — Wikipedia (EN, DE), TechInfoDepot |
+| CPU | Qualcomm Krait 300, quad-core, up to 1.7 GHz, 32-bit ARMv7 | Verified — Wikipedia (EN); architecture also stated in the toolkit README |
+| GPU | Qualcomm Adreno 320 | Verified — Wikipedia (EN) |
+| RAM | 2 GB LPDDR2 | Verified — Wikipedia (EN, device section); Amazon Help ("Which Fire TV Device Do I Have?", 2 GB memory) |
 | Storage | 8 GB internal, about 4.5 GB available to the user | Verified — Amazon Help, "Which Fire TV Device Do I Have?" |
-| Video output | HDMI, up to 1080p | Verified — Wikipedia |
-| Audio | Dolby Digital Plus 7.1 pass-through | Verified — Wikipedia |
-| Networking | 10/100 Ethernet; dual-band Wi-Fi 802.11a/b/g/n/ac (2×2 MIMO) | Verified — Wikipedia. Note: one Wikipedia mirror describes the Wi-Fi as 802.11a/b/g/n; the 802.11ac entry is kept from the earlier Wikipedia reading and is **not re-confirmed**. |
-| Wireless | **Bluetooth version conflicting:** 4.0 (earlier Wikipedia reading, remote with microphone for voice search) vs. **3.0** (Wikipedia mirror text) | Conflicting — **not resolved**. Check the current Wikipedia page or Amazon documentation before relying on either version. |
+| Video output | HDMI, up to 1080p | Verified — Wikipedia (EN, DE) |
+| Audio | Dolby Digital Plus 7.1 pass-through | Verified — Wikipedia (EN, DE) |
+| Networking | 10/100 Ethernet; dual-band Wi-Fi with 2×2 MIMO | Verified — Wikipedia (EN). 802.11ac is **not re-confirmed**; an older Wikipedia reading listed it, while one mirror lists 802.11a/b/g/n only. |
+| Bluetooth | **Bluetooth 4.0 (HID, SPP)** according to the current German Wikipedia page, and the MGWiki mirror. **Bluetooth 3.0 (HID, SPP)** according to the TechInfoDepot device table for model CL1130. | **Conflicting**, partly resolved: 4.0 is supported by the most recent German Wikipedia revision, 3.0 by a model-specific device table. Not resolved against Amazon's own 2014 spec page (not found). |
+| Remote | Bluetooth remote with microphone for voice search | Verified — Wikipedia (EN) |
 | HDMI-CEC | Basic CEC support, with reported working keys: Up, Down, Left, Right, Select, Play, Pause (depending on the TV brand) | Reported — Kodi wiki FireTV hardware page (community notes). Not confirmed by Amazon. |
-| Ports | HDMI, USB 2.0, Ethernet, power (6.25 V, 2.5 A adapter) | Verified — Wikipedia |
-| Dimensions / weight | 115 × 115 × 17.5 mm, 281 g | Verified — Wikipedia |
+| Ports | HDMI, USB 2.0, Ethernet, power (6.25 V, 2.5 A adapter) | Verified — Wikipedia (EN, DE) |
+| Dimensions / weight | 115 × 115 × 17.5 mm, 281 g | Verified — Wikipedia (EN) |
 
 ## Software background
 
-- The device shipped with Amazon's Fire OS (press figures list Fire OS 5 "Bellini" for the
-  original model line; units were updated over time). **Verified** — Wikipedia.
+- The device shipped with Amazon's Fire OS 5 "Bellini". **Verified** — Wikipedia (EN, DE).
 - Amazon's developer documentation lists Fire TV 1st Gen (`AFTB`) at Android API level 22
   (Android 5.1) on Fire OS 5. **Verified** — Amazon Developer, Fire OS overview.
-- The latest official software for Fire TV 1st Generation is reported as **Fire OS
-  5.2.7.4 (Android 5.1.1, API 22, build `656639420`)**. **Reported** — toolkit compatibility
-  notes quote Amazon's software-update table; the tested unit ran exactly this build. The toolkit
-  README confirms that the tested firmware is Fire OS 5.2.7.4 / Android 5.1.1. **Verified** for
-  that README statement.
-- This is a **pre-Treble** Android device: generic system images are not applicable.
-  The Android API level is **Verified** (Amazon Developer). The toolkit README states that there
-  is no official LineageOS Bueller build. **Verified** (README statement); the consequence for
-  generic images is **Reported**.
+- The latest system version for Fire TV 1st Generation is **Fire OS 5.2.7.4** according to German
+  Wikipedia. The toolkit README confirms the tested firmware is Fire OS 5.2.7.4 / Android 5.1.1.
+  **Verified** for these statements. The build number `656639420` is **Reported** from toolkit
+  compatibility notes.
+- This is a **pre-Treble** Android device: generic system images are not applicable. The Android API
+  level is **Verified** (Amazon Developer). The toolkit README states that there is no official LineageOS
+  Bueller build. **Verified** (README statement); the consequence for generic images is **Reported**.
 - Fire OS 5.x builds for the 51.1.4.0 line exist in two variants that differ in build string:
   `51.1.4.0_user_514006420` and `51.1.4.0_user_514005520`. AFTVnews reporting from 2014 describes
   the `514005520` build as not XBMC-compatible and recommends updating it to `514006420`.
@@ -88,9 +85,12 @@ disagreement is stated.
 
 ## Sources
 
-- Wikipedia, *Amazon Fire TV* (specifications and first-generation sections; current page should be
-  rechecked for the Bluetooth version):
+- Wikipedia, *Amazon Fire TV* (EN; specifications and first-generation sections):
   <https://en.wikipedia.org/wiki/Amazon_Fire_TV>
+- Wikipedia, *Amazon Fire TV* (DE; current model overview, Bluetooth 4.0 for 1st generation, system version 5.2.7.4):
+  <https://de.wikipedia.org/wiki/Amazon_Fire_TV>
+- TechInfoDepot, *Amazon Fire TV Devices* (model CL1130, Bluetooth 3.0 entry):
+  <https://techinfodepot.shoutwiki.com/wiki/Amazon_Fire_TV_Devices>
 - Amazon Developer, Fire OS overview (device models, API levels, Fire OS versions):
   <https://developer.amazon.com/docs/fire-tv/fire-os-overview.html>
 - Amazon Help, "Which Fire TV Device Do I Have?" (storage, memory, device listing):
