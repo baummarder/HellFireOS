@@ -34,7 +34,7 @@ Technical documentation lives in [`docs/`](docs/):
   audit synthesis (verified vs. reported vs. unknown) ·
   [Next steps](docs/research/NEXT_STEPS.md) — prioritised, gated development plan
 - [Vendor blob manifest](docs/research/vendor-blob-manifest.md) — stock proprietary
-  component inventory (248 components, licences unknown-treated) ·
+  component inventory (248 components; upstream redistribution exceptions documented) ·
   [Kernel reproducibility](docs/research/kernel-reproducibility.md) ·
   [Debian armhf census](docs/research/debian-armhf-rootfs-census.md)
 - [Boot safety gates](docs/research/BOOT_SAFETY_GATES.md) — G1/G2/G3 all **NOT PASSED** ·
@@ -53,7 +53,7 @@ Technical documentation lives in [`docs/`](docs/):
 - [Architecture](docs/architecture/hellfireos-architecture.md) — constraints and open questions
 - [Third-party tools](docs/tools/third-party-tools.md) — external projects, licenses, and status
 
-External findings are attributed and labelled by evidence level throughout (**Verified** =
+Host-side kernel build scripts, firmware-analysis tooling, and automated repository checks are now present; this does not mean a complete OS or installable image exists. External findings are attributed and labelled by evidence level throughout (**Verified** =
 published specification/documentation; **Reported** = findings reported by the community,
 not independently verified project results; **Experimental** = observed but not yet
 reproduced; **Hypothesis** = untested explanation; **Unknown** = not yet established;
@@ -61,20 +61,13 @@ reproduced; **Hypothesis** = untested explanation; **Unknown** = not yet establi
 
 ## Known source conflicts
 
-Some sources disagree. HellFireOS documents the disagreement instead of picking a side:
-
-- **Bluetooth version:** 4.0 (current German Wikipedia, MGWiki mirror) vs. 3.0 (TechInfoDepot,
-  model CL1130). Unresolved; Amazon's own 2014 specification was not found.
-- **Wi-Fi standard:** 802.11ac is listed in one Wikipedia reading and missing from a mirror.
-  Not re-confirmed.
-- **Latest system version:** Fire OS 5.2.7.4 (German Wikipedia, toolkit README) vs. 5.2.7.2
-  (a Wikipedia mirror's older table). The 5.2.7.4 entry is the more recent one.
-- **Two 51.1.4.0 builds:** `514006420` and `514005520` differ in build string; the eFuse rule's
-  exact scope is not settled.
-- **Downgrade barrier (eFuse):** documented only in 2014–2015 community reports. No Amazon or
-  primary hardware source was found.
-- **postmarketOS status:** the device category page lists `amazon-bueller` with the "Booting"
-  column set to "No". This is the authoritative reading of that column.
+Resolved and remaining source conflicts are tracked in
+[Development status](docs/research/DEVELOPMENT_STATUS.md). Current conclusions
+include Bluetooth 4.0 and Wi-Fi 802.11a/b/g/n (both Reported-convergent), while
+the exact scope of the historical 51.1.4.0 rollback/eFuse reports and the
+current boot-acceptance state remain unresolved. The 5.2.7.4 package used for
+static analysis is build 656639420; it must not be conflated with other builds.
+The project keeps community reports distinct from primary-source verification.
 
 ## Contributing
 
