@@ -72,6 +72,16 @@ linked documents):
   (permanent workspace + reserved `android/`/`rootfs/` roots).
   Next milestones remain gated: blob manifest (host-only), clean-env
   build-script rerun, then G1/G2/G3-gated device steps.
+- **Phase 5 host feasibility (2026-12-28)** — all three host investigations
+  done: [vendor blob manifest](vendor-blob-manifest.md) (248 components;
+  CSV/JSON in workspace `firmware/analysis/`; hw1.3 corrections
+  applied to hardware docs), [kernel reproducibility](kernel-reproducibility.md)
+  (clean build exit 0, config hash identical, zImage differs only by
+  41 bytes: UTS_VERSION timestamp/build-number, GNU build-id, and
+  initramfs cpio mtimes), [Debian armhf census](debian-armhf-rootfs-census.md)
+  (A 111.8 MiB / B 152.5 MiB installed estimates from trixie index).
+  Next: AOSP 5.1-matching host compile exploration (no tree download
+  without approval) and G1/G2 evidence work — device steps still gated.
 - **S-2 Partially done** — signing artefacts inventoried (package cert,
   `otacert`, RSA strings in `aboot`, TZ rollback strings, `51.1.`
   force-verify cookie observation); acceptance-path conclusion still open.

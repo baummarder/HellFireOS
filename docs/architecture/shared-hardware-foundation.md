@@ -10,7 +10,7 @@ Detail: [hardware support matrix](../research/bueller-hardware-support.md),
 | --- | --- | --- | --- | --- |
 | SoC/clocks/PMIC | APQ8064 platform, RPM regulators | same | DTSI + `MSM_GCC_8960`/`qcom_rpm` drivers compile | Drivers present; board regulator values **Unknown** |
 | eMMC (Toshiba 8 GiB, teardown) | by-name partitions, ext4/f2fs-era layout | same storage, ro-root design | mmci pl18x (`MMC_ARMMMCI=y`); GPT names verified | Driver compiles; supplies/voltages **Unknown** |
-| Wi-Fi (AR6004 USB, QCA6234XH) | ath6kl + wpa_supplicant + fw/softmac provisioning | ath6kl + wpa_supplicant/NetworkManager + fw | `ath6kl_usb` driver + ID 0cf3:9374; stock fw hw1.3 identified | Compiles (`=y`); bus wiring + hw-rev fw choice **Unknown** |
+| Wi-Fi (AR6004 USB, QCA6234XH) | ath6kl + wpa_supplicant + fw/softmac provisioning | ath6kl + wpa_supplicant/NetworkManager + fw | `ath6kl_usb` driver + ID 0cf3:9374; stock fw census done (hw3.0 regular payload; hw1.3 dangling symlinks) | Compiles (`=y`); bus wiring + hw-rev fw choice **Unknown** |
 | Ethernet (AR8152-B PCIe) | atl1c for network services | atl1c for primary networking | `atl1c` + `pcie-qcom` compile | Compiles; PCIe routing/perst **Unknown** |
 | Display/GPU (Adreno 320.2, HDMI) | Android: KGSL(gralloc/HWC) *or* DRM/Freedreno path | DRM/KMS console → compositor | MSM DRM + Freedreno GLES (open); `a300` fw present upstream | Compiles (`DRM_MSM=y`); Android graphics integration **Unproven** |
 | HDMI-CEC | `hdmi_cec` HAL events for remote-less nav | libCEC-style events if driver exists | Stock kernel CEC [V]; mainline MSM HDMI has **no CEC** | **Missing driver** — shared gap |

@@ -47,7 +47,7 @@ packaging debate — then re-base onto Debian armhf once hardware works.
 /data           persistent state (users, SSH keys, NetworkManager/DHCP state)
 /var/log        volatile or capped logs (eMMC wear + tiny storage!)
 /lib/modules    bueller kernel modules (if modular profile chosen)
-/lib/firmware   ath6k (hw1.3 fw.ram.bin/bdata.bin) + softmac provisioning
+/lib/firmware   ath6k (hw3.0 fw.ram.bin/bdata.bin_usb; softmac from persist) + provisioning
 /boot           kernel + DTB (layout gated by G1; nothing written pre-gate)
 ```
 Storage reality: 8 GB eMMC (~4.5 GB user-visible on stock), aged NAND —

@@ -33,6 +33,10 @@ Technical documentation lives in [`docs/`](docs/):
 - [Development status](docs/research/DEVELOPMENT_STATUS.md) — 2026-12-28 technical
   audit synthesis (verified vs. reported vs. unknown) ·
   [Next steps](docs/research/NEXT_STEPS.md) — prioritised, gated development plan
+- [Vendor blob manifest](docs/research/vendor-blob-manifest.md) — stock proprietary
+  component inventory (248 components, licences unknown-treated) ·
+  [Kernel reproducibility](docs/research/kernel-reproducibility.md) ·
+  [Debian armhf census](docs/research/debian-armhf-rootfs-census.md)
 - [Boot safety gates](docs/research/BOOT_SAFETY_GATES.md) — G1/G2/G3 all **NOT PASSED** ·
   [Boot chain & acceptance](docs/research/boot-chain-acceptance.md) ·
   [Signing safety case](docs/research/signing-safety-case.md) ·

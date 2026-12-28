@@ -24,7 +24,7 @@
 # docs/research/apq8064-mainline-audit.md).
 #
 # Usage: scripts/build-kernel.sh [workdir] [tag] [mode]
-# Env: JOBS (default: nproc), HELLFIRE_DEV_ROOT
+# Env: JOBS (default: nproc), HELLFIRE_DEV_ROOT, BUILD_OUT (override output dir)
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -63,6 +63,7 @@ else
     TARBALL="$WORKDIR/linux-$VERSION.tar.xz"
     OUT="$WORKDIR/build-$MODE"
 fi
+OUT="${BUILD_OUT:-$OUT}"
 FRAGMENT="$REPO_ROOT/configs/bueller.config"
 DTS_SRC="$REPO_ROOT/dts/qcom-apq8064-bueller.dts"
 

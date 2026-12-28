@@ -58,7 +58,7 @@ proposals are labelled as proposals.
 
 - Each driver ↔ firmware pairing is recorded in
   [hardware support](../research/bueller-hardware-support.md) (e.g.
-  ath6kl_usb ↔ `ath6k/AR6004/hw1.3/fw.ram.bin`+`bdata.bin`+per-unit
+  ath6kl_usb ↔ `ath6k/AR6004/hw3.0/fw.ram.bin`+`bdata.bin_usb`+per-unit
   `softmac.bin`; Adreno ↔ `qcom/a300_pm4.fw`/`a300_pfp.fw`).
 - Proprietary firmware lives only in `~/Development/HellFire/firmware/`
   with provenance JSON; kernel builds reference it *by path at packaging

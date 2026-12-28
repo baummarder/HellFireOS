@@ -60,7 +60,7 @@ if mainline acceptance ever opens, candidate D re-enters evaluation.
   `q6.*` firmware) on downstream; mainline has no equivalent machine
   driver today. HDMI/TOSLINK (DIT4192) sits behind this.
 - **Wi-Fi:** ath6kl_usb driver + `wpa_supplicant` (stock config names
-  `ath6kl` overlay) + firmware (`ath6k/AR6004/hw1.3/fw.ram.bin`,
+  `ath6kl` overlay) + firmware (`ath6k/AR6004/hw3.0/fw.ram.bin` + `bdata.bin_usb` in stock; hw1.3 entries are dangling symlinks),
   `bdata.bin`; per-unit `softmac.bin` from persist — provisioning story
   required).
 - **Bluetooth:** AR3002 — stock WCNSS/SMD transport + `btremoted`;

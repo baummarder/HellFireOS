@@ -280,6 +280,24 @@ Debian lowest-risk on paper, minimal rootfs realistic first step),
 [build infrastructure](../architecture/build-infrastructure.md).
 No Android base or distro is chosen; G1–G3 still block all device work.
 
+### Phase 5 host feasibility (2026-12-28)
+
+Three host-only investigations completed: **vendor-blob manifest**
+(248 components from the stock image incl. modem-partition firmware;
+all licences unknown-treated, manifests in workspace `firmware/analysis/`,
+summary in [vendor-blob-manifest.md](vendor-blob-manifest.md) — including
+the correction that AR6004 regular payload is hw3.0 while hw1.3 entries
+are dangling symlinks); **clean-environment kernel reproducibility**
+(fresh output dir, exit 0, identical config hash/size, zImage differs in
+exactly 41 decompressed bytes = UTS_VERSION timestamp/build-number,
+GNU build-id, and initramfs cpio mtimes —
+see [kernel reproducibility](kernel-reproducibility.md)); **Debian armhf
+census** from the trixie index (Profile A 111.8 MiB / Profile B 152.5 MiB
+installed estimates; `firmware-atheros` absent from main — see
+[debian census](debian-armhf-rootfs-census.md)). Storage is not a blocker
+for either profile if a userdata-sized partition can host the rootfs
+(layout decision gated, not assumed).
+
 ### Mainline Linux (Audit-verified this pass)
 
 - The APQ8064 SoC device tree exists in mainline: kernel v5.15 at
