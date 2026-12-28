@@ -29,6 +29,30 @@ class ControlParserTests(unittest.TestCase):
             ["libc6 (>= 2.0)", "foo | bar"],
         )
 
+    def test_pre_depends_and_first_available_alternative(self):
+        raw = """Package: base
+Architecture: armhf
+Pre-Depends: setup-helper
+Depends: preferred | fallback
+
+Package: setup-helper
+Architecture: all
+
+Package: preferred
+Architecture: armhf
+
+Package: fallback
+Architecture: armhf
+"""
+        with tempfile.TemporaryDirectory() as directory:
+            index = Path(directory) / "Packages"
+            index.write_text(raw, encoding="utf-8")
+            packages, providers = MODULE.load_index(index)
+        order, missing = MODULE.resolve(["base"], packages, providers)
+        self.assertEqual(set(order), {"base", "setup-helper", "preferred"})
+        self.assertNotIn("fallback", order)
+        self.assertEqual(missing, [])
+
     def test_architecture_filter_and_virtual_provider(self):
         raw = """Package: provider
 Architecture: armhf
