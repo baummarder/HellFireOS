@@ -6,9 +6,9 @@ What is known about the hardware HellFireOS must eventually support, and what is
 
 The device profile in [docs/device/bueller.md](../device/bueller.md) lists the verified
 baseline: Qualcomm APQ8064T (Snapdragon 600), Krait 300 quad-core at up to 1.7 GHz (32-bit
-ARMv7), Adreno 320 GPU, 2 GB LPDDR2 RAM, 8 GB internal storage, HDMI/USB 2.0/Ethernet,
-Bluetooth 4.0, and dual-band Wi-Fi. Sources are linked there; this file does not duplicate
-them.
+ARMv7), Adreno 320 GPU, 2 GB RAM, 8 GB internal storage (about 4.5 GB available to the user), HDMI/USB 2.0/Ethernet,
+and dual-band Wi-Fi. The Bluetooth version is **conflicting** between sources (3.0 or 4.0) and is not
+resolved here. Sources are linked in the device profile.
 
 ## Why the hardware matters for an alternative OS
 
@@ -33,16 +33,20 @@ them.
   *Verified — Amazon Developer, Fire OS overview.* The toolkit README states that there is no
   official LineageOS Bueller build, so "just flash a generic image" is not an option.
   *Verified (Android level and README statement).*
-- **Remote input.** The stock remote pairs over Bluetooth 4.0; input handling for an
-  alternative system must be investigated. *Research question — not yet investigated.*
+- **Remote input.** The stock remote pairs over Bluetooth; the exact version is conflicting (3.0 or 4.0,
+  see device profile). Community notes report basic HDMI-CEC key support (Up, Down, Left, Right, Select,
+  Play, Pause) that depends on the TV brand. *Reported — Kodi wiki FireTV hardware page.* Input
+  handling for an alternative system is still a research question.
 
 ## Unknowns to resolve before any boot experiments
 
-- Board revisions and their differences across production runs.
+- Board revisions and their differences across production runs. No hardware-revision source was
+  found in this research pass.
 - eMMC part/vendor and health-assessment options for decade-old units.
 - Exact partition layout, firmware versions per bootloader generation, and rollback state.
-- Which peripherals (HDMI-CEC, USB devices, game controllers) the stock kernel exposes,
-  as a baseline for driver work.
+- Which peripherals (USB devices, game controllers) the stock kernel exposes, as a baseline for driver
+  work. HDMI-CEC behaviour is only community-reported so far.
+- Bluetooth version on the device (3.0 vs. 4.0): conflicting sources, unresolved.
 - Whether a mainline or community kernel tree boots on this exact board. The postmarketOS
   device category lists `amazon-bueller` with the column **"Booting" marked "No"**
   (**Verified**: postmarketOS does not boot on this device yet). Community wiki notes reference a

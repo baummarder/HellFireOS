@@ -1,7 +1,8 @@
 # Amazon Fire TV (1st Generation) — `bueller`
 
 Technical profile of the HellFireOS target device. Values are included only with a source;
-everything else is marked **Not documented yet**, never estimated.
+everything else is marked **Not documented yet**, never estimated. Where sources disagree, the
+disagreement is stated.
 
 ## Identity
 
@@ -20,12 +21,13 @@ everything else is marked **Not documented yet**, never estimated.
 | SoC | Qualcomm Snapdragon 600, APQ8064T | Verified — Wikipedia infobox, citing published specifications |
 | CPU | Qualcomm Krait 300, quad-core, up to 1.7 GHz, 32-bit ARMv7 | Verified — Wikipedia; architecture also stated in the toolkit README |
 | GPU | Qualcomm Adreno 320 | Verified — Wikipedia |
-| RAM | 2 GB LPDDR2 | Verified — Wikipedia |
-| Storage | 8 GB internal | Verified — Wikipedia |
+| RAM | 2 GB | Verified — Amazon Help, "Which Fire TV Device Do I Have?" (2 GB memory). Earlier entry: LPDDR2 type from Wikipedia (Verified). |
+| Storage | 8 GB internal, about 4.5 GB available to the user | Verified — Amazon Help, "Which Fire TV Device Do I Have?" |
 | Video output | HDMI, up to 1080p | Verified — Wikipedia |
 | Audio | Dolby Digital Plus 7.1 pass-through | Verified — Wikipedia |
-| Networking | 10/100 Ethernet; dual-band Wi-Fi 802.11a/b/g/n/ac (2×2 MIMO) | Verified — Wikipedia |
-| Wireless | Bluetooth 4.0 (remote with microphone for voice search) | Verified — Wikipedia |
+| Networking | 10/100 Ethernet; dual-band Wi-Fi 802.11a/b/g/n/ac (2×2 MIMO) | Verified — Wikipedia. Note: one Wikipedia mirror describes the Wi-Fi as 802.11a/b/g/n; the 802.11ac entry is kept from the earlier Wikipedia reading and is **not re-confirmed**. |
+| Wireless | **Bluetooth version conflicting:** 4.0 (earlier Wikipedia reading, remote with microphone for voice search) vs. **3.0** (Wikipedia mirror text) | Conflicting — **not resolved**. Check the current Wikipedia page or Amazon documentation before relying on either version. |
+| HDMI-CEC | Basic CEC support, with reported working keys: Up, Down, Left, Right, Select, Play, Pause (depending on the TV brand) | Reported — Kodi wiki FireTV hardware page (community notes). Not confirmed by Amazon. |
 | Ports | HDMI, USB 2.0, Ethernet, power (6.25 V, 2.5 A adapter) | Verified — Wikipedia |
 | Dimensions / weight | 115 × 115 × 17.5 mm, 281 g | Verified — Wikipedia |
 
@@ -55,7 +57,7 @@ everything else is marked **Not documented yet**, never estimated.
   generations. **Reported** — toolkit compatibility notes.
 - Community reports indicate that stock 51.1.4.1 and newer permanently block a downgrade by
   programming an eFuse. **Reported** — AFTVnews and SlashGear reporting from 2015 and XDA threads.
-  The mechanism is not checked against a primary source. See
+  No Amazon or primary hardware source was found in this research pass. See
   [boot process research](../research/boot-process.md).
 - No usable fastboot or EDL flashing interface was established on the toolkit's tested
   unit (`adb reboot edl` only returned to normal Lab126 USB ADB). **Reported**.
@@ -86,10 +88,13 @@ everything else is marked **Not documented yet**, never estimated.
 
 ## Sources
 
-- Wikipedia, *Amazon Fire TV* (specifications and first-generation sections):
+- Wikipedia, *Amazon Fire TV* (specifications and first-generation sections; current page should be
+  rechecked for the Bluetooth version):
   <https://en.wikipedia.org/wiki/Amazon_Fire_TV>
 - Amazon Developer, Fire OS overview (device models, API levels, Fire OS versions):
   <https://developer.amazon.com/docs/fire-tv/fire-os-overview.html>
+- Amazon Help, "Which Fire TV Device Do I Have?" (storage, memory, device listing):
+  <https://digprjsurvey.amazon.co.uk/csad/help/node/201640900>
 - Fire TV Bueller Toolkit README (model identifiers, tested firmware, boundaries, LineageOS statement):
   <https://github.com/Delitants/firetv-bueller-toolkit/blob/main/README.md>
 - Fire TV Bueller Toolkit — repository (compatibility notes file not located in this research pass):
@@ -97,6 +102,8 @@ everything else is marked **Not documented yet**, never estimated.
 - XDA reference thread for temporary root/debloat on Fire OS 5.2.7.4 (read online; see the
   stock guide for access notes):
   <https://xdaforums.com/t/root-guide-aftb-bueller-fire-os-5-2-7-4-temp-root-debloat-projectivy-and-aurora.4801644/>
+- Kodi wiki, FireTV hardware (community notes on CEC):
+  <https://Kodi.wiki/view/FireTV_Hardware>
 - AFTVnews, 51.1.4.0 build variants (2014):
   <https://www.aftvnews.com/?p=2567>
 - postmarketOS device category (Amazon), column "Booting":
