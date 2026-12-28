@@ -47,16 +47,14 @@ device-specific flag (15 rows), and conservative licence fields.
 
 ## Licensing — the honest part
 
-No per-component license files were located beside these files in the
-image, so every row is `license_status=unknown` with redistribution
-"unknown — treat as proprietary". That is a *policy* stance, not a legal
-determination per file: Amazon/Qualcomm/Atheros components in stock
-images are conventionally proprietary and non-redistributable; AOSP
-components (excluded from this manifest scope) are Apache-2.0. Future
-HellFireOS builds must follow the extract-locally model (user provides
-stock files; project distributes tooling only). Verified exceptions
-that exist upstream in linux-firmware are listed below — they are
-redistributable under vendor licences, **not** open source.
+No per-component licence files were located beside the stock files in the
+image. The manifest therefore records the in-image licence evidence as
+unknown and applies a conservative extract-locally policy unless a component
+has been independently matched to an upstream source and licence. That is
+not a legal determination for every file. The verified linux-firmware
+exceptions below are redistributable under their stated vendor conditions,
+but remain proprietary binary blobs, **not** open source. AOSP components
+are outside this manifest's scope.
 
 ## Upstream-available exceptions (verified 2026-12-28)
 
