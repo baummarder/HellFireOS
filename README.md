@@ -23,6 +23,7 @@ what stands between this device and an alternative operating system. See the
 ## Community and contributions
 
 - [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Accessibility statement](ACCESSIBILITY.md) — current scope, limitations, and how to report barriers
 - [Contributing guide](CONTRIBUTING.md) — documentation, research, tests, and safety boundaries
 - [Security policy](SECURITY.md) — private vulnerability reporting
 - [Issue templates](.github/ISSUE_TEMPLATE/) and [pull request template](.github/PULL_REQUEST_TEMPLATE.md)
