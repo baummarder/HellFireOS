@@ -1,75 +1,85 @@
 # Debian ARMHF Rootfs Census — Bueller Storage Feasibility
 
-Metadata-based estimate (2026-12-28), host-only. No rootfs was built or
-downloaded; numbers are **package-index estimates, not installed-system
-measurements**.
+Host-only package metadata investigation (2026-12-28). No rootfs was built,
+downloaded, installed, or measured. **The numerical package totals from the
+first pass are withdrawn pending a corrected rerun.**
 
-## Method & provenance
+## Index provenance
 
-- Index: `https://deb.debian.org/debian/dists/trixie/main/binary-armhf/Packages.gz`
-  (12,731,975 B, SHA-256 `36854727…0bec34`, saved to
+- Debian trixie main armhf index:
+  `https://deb.debian.org/debian/dists/trixie/main/binary-armhf/Packages.gz`
+- Archived locally at
   `~/Development/HellFire/downloads/debian-trixie-armhf-Packages.gz`;
-  Last-Modified 2026-11-21). Debian armhf requires ARMv7 + Thumb-2 +
-  VFPv3-D16 (official port page) — Krait 300 qualifies.
-- Resolver: `scripts/census-debian-armhf.py` — first-alternative
-  dependency closure over the index (Provides-aware). Full package
-  lists/sizes: `~/Development/HellFire/rootfs/debian-armhf-census.txt`.
+  reported size 12,731,975 bytes and SHA-256 prefix
+  `36854727…0bec34` (full hash remains in the local workspace).
+- Debian armhf targets ARMv7 + Thumb-2 + VFPv3-D16; Krait 300 meets that
+  architecture baseline.
 
-## Results (index estimates)
+## Resolver implementation and limits
 
-| Profile | Packages | Download (.deb sum) | Installed (`Installed-Size` sum) |
-| --- | --- | --- | --- |
-| Essential only (reference) | 63 | 24.4 MB | 103.0 MiB |
-| **A — Minimal base** (systemd-sysv, apt, e2fsprogs, kmod, udev, login/passwd, procps, dash, util-linux, perl-base, debianutils, libc…) | 81 | 29.8 MB | **111.8 MiB** |
-| **B — Basic appliance** (A + openssh-server, wpasupplicant, iw, ca-certificates, curl, ethtool, usbutils, bash, sudo) | 134 | 43.5 MB | **152.5 MiB** |
+`scripts/census-debian-armhf.py` parses Debian control paragraphs, including
+folded continuation lines. It filters records to `Architecture: armhf` or
+`all`, follows `Pre-Depends` and `Depends`, respects parentheses when splitting
+version expressions, chooses the first available alternative, and resolves
+virtual package names through `Provides`.
 
-Profile B caveat: `firmware-atheros` is **absent from the main index**
-(it lives in Debian's non-free-firmware component, not fetched here) —
-ath6kl firmware must come from there or from linux-firmware files
-directly (naming hw1.2/hw1.3 `fw-2/fw-3.bin` vs driver `fw.ram.bin`
-expectations noted in hardware docs). Everything else resolved with
-zero missing dependencies.
+This is a deliberately simplified estimator, **not an APT implementation**:
 
-## Storage feasibility (assumptions stated)
+- version constraints are stripped, not evaluated against package versions;
+- architecture restrictions and multiarch qualifier semantics are not fully
+  modelled;
+- the first available alternative/provider is selected, not APT's solver
+  candidate policy;
+- `Recommends`, `Suggests`, conflicts, breaks, replaces, and package
+  installation ordering are not modelled;
+- package `Installed-Size` sums are not actual filesystem measurements;
+- the main index does not contain `non-free-firmware`, so firmware package
+  coverage requires a separate index and must not be inferred from this run.
 
-Assumptions (not measurements): ext4 overhead +7%; kernel+zImage+
-modules allowance 20 MiB; logs volatile or capped at 200 MiB; apt cache
-purged after install (0 steady-state); update headroom = one extra
-rootfs copy (A/B ambition).
+Unit tests cover folded fields, commas inside version expressions, architecture
+filtering, and virtual providers. CI runs those tests and the repository
+Markdown checker. These tests validate parser behaviour, not equivalence with
+APT.
 
-| Scenario | Approx. footprint | vs reported userdata (~5.7 GiB, 2014 GPT table) | vs stock `system` partition (768 MiB, 2014 table) |
-| --- | --- | --- | --- |
-| Profile A ×2 slots + kernel + logs | ~450 MiB | fits easily (~8%) | fits, tight-ish |
-| Profile B ×2 slots + kernel + logs | ~530 MiB | fits easily (~9%) | fits, no slack for growth |
+## Previous estimates — withdrawn
 
-**Conclusion:** storage is *not* a blocker for either profile **if** a
-userdata-sized partition can host the rootfs. Whether the boot layout
-permits that (partition changes are G1/G3-gated production decisions,
-and current-build partition sizes are still *Unknown*) is the open
-question — no partition plan is assumed or invented here. The nominal
-8 GiB eMMC must not be treated as rootfs space: stock boot partitions
-occupy the first ~1.6 GiB by the 2014 table.
+The initial script reported 63 / 81 / 134 packages and 103.0 / 111.8 / 152.5
+MiB installed-size totals for Essential / Profile A / Profile B. That version
+read only the first physical line of `Depends` and `Pre-Depends`, so it could
+silently omit dependencies continued on subsequent lines. The resolver also
+made simplified choices for alternatives and virtual packages. **Do not use
+those package counts, totals, or derived 450–530 MiB storage projections for
+design decisions.** They are retained here only as historical output, not as
+validated estimates.
 
-## Comparison
+## Required validation before using any new totals
 
-- **Debian armhf:** official release architecture, systemd, signed
-  stable repos, apt — most maintainable distribution option; census
-  above quantifies it (~112–153 MiB installed).
-- **Arch Linux ARM armv7:** generic rootfs tarball exists upstream
-  (Phase-4 verified); rolling model + volunteer cadence fit a fixed
-  appliance poorly; no size census performed (indices not fetched).
-- **Minimal custom rootfs:** smallest and most controlled, but every
-  package/security update becomes project work. Realistic *first*
-  milestone (kernel + initramfs-scale userspace), then re-base onto
-  Debian armhf once hardware works.
+1. Run the corrected script against the exact archived `Packages.gz` index and
+   preserve its full output and the index's full SHA-256 in the private workspace.
+2. Compare package closure against `debootstrap` or `mmdebstrap` using matching
+   trixie, armhf, component, and seed-package settings.
+3. Include the `non-free-firmware` index only when evaluating firmware packages;
+   record the selected repository components explicitly.
+4. Measure an actual installed rootfs (including dpkg state, alternatives,
+   generated files, locales, and filesystem overhead) before making storage
+   claims.
+5. Keep all partition-layout decisions gated by G1/G3; the historical 2014
+   partition table is not proof of the layout on a current unit.
 
-## Unknowns
+## Distribution comparison (qualitative only)
 
-Installed-size ≠ on-disk usage (initramfs, dpkg alternatives, locales
-stripping); non-free-firmware ath6k contents/naming; systemd minimum
-kernel options on APQ8064 (expected met by multi_v7 — verify at build
-time, see kernel-interface proposals); partition layout decision (gated).
+- **Debian armhf:** official architecture, stable repositories, systemd, and
+  apt; likely the most maintainable appliance base, subject to current package
+  availability and measured footprint.
+- **Arch Linux ARM armv7:** a generic rootfs has been identified, but rolling
+  release and 32-bit maintenance cadence are sustainability risks. No size
+  comparison has been measured.
+- **Minimal custom rootfs:** potentially smallest and most controlled, but
+  security updates and package maintenance become project responsibilities.
 
-Sources: Debian armhf port page + trixie index (primary, URLs/hashes
-above); this repo's [hardware support](bueller-hardware-support.md) and
-[firmware inventory](firmware-5.2.7.4-inventory.md) for storage facts.
+No Linux distribution has been selected for HellFireCFW. The Android-based
+HellFireOS and Linux-based HellFireCFW remain separate projects.
+
+Sources: Debian armhf port documentation and the trixie package index above;
+repository [hardware support](bueller-hardware-support.md) and
+[firmware inventory](firmware-5.2.7.4-inventory.md).
