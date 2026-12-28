@@ -1,11 +1,11 @@
 # Development Status — `bueller` Technical Audit
 
-Status snapshot of HellFireOS as of **2026-12-28**, based on repository commit
-`54903b2` ("docs: resolve licenses (Mesa, pmaports, Dirty COW site), Bluetooth
-conflict, HDMI-CEC lead, storage/RAM confirmation"). This document is the audit
-synthesis: it states what is verified, what is merely reported, what is
-hypothesis, and what is still unknown. It does not select an architecture and
-it does not describe flashing, unlocking, or downgrading steps.
+Status snapshot of HellFireOS as of **2026-12-28**. This document began as a
+technical audit and is retained as a historical evidence synthesis; later
+host-side implementation and feasibility work is recorded in the Phase 1–5
+reports and [NEXT_STEPS.md](NEXT_STEPS.md). It distinguishes verified,
+reported, experimental, hypothetical, and unknown claims. It does not select
+an architecture and does not describe flashing, unlocking, or downgrading steps.
 
 Evidence labels follow the repository convention from the
 [README](../../README.md): **Verified** = published specification/documentation,
@@ -20,19 +20,17 @@ environment, and no finding below comes from one.
 
 ## Bottom line
 
-HellFireOS today is a **documentation-only research repository**. There is no
-codebase, no build system, no kernel tree, no firmware image, and no
-installable system. The single most important technical fact is negative and
-well supported: **no acceptance path from the locked stock boot chain to a
-custom kernel/system has been established for current (post-51.1.4.1) units**,
-and the partition layout, signing path, and fuse state for Fire OS 5.2.7.4
-units remain undocumented from primary sources. Everything else — kernel
-choice, userspace choice, roadmap stages 5–8 — is blocked on that boot
-question and on a board-level hardware description that does not yet exist in
-this repository. The most valuable next work is therefore static, read-only,
-off-device analysis (firmware package inventory, mainline driver audit,
-primary hardware sources), not implementation. See
-[NEXT_STEPS.md](NEXT_STEPS.md).
+HellFireOS has host-side implementation artifacts: a pinned kernel build
+script, Bueller kernel configuration and DTS skeleton, firmware-analysis
+tooling, documentation checks, and Debian armhf package-census tooling. Host
+kernel compilation has succeeded, but **no custom kernel or OS has been shown
+booting on physical Bueller hardware and no installable system exists**.
+The critical unresolved blocker remains **boot acceptance**: no evidence-backed
+path from the stock boot chain to a custom kernel/system has been established
+for current units. The current partition layout, signing path, fuse state, and
+board-level wiring also remain incomplete or unknown. G1/G2/G3 remain NOT
+PASSED. The next work should continue to prioritise static, read-only,
+off-device evidence and reproducible host tooling; see [NEXT_STEPS.md](NEXT_STEPS.md).
 
 ## What was inspected (audit scope and method)
 
@@ -40,20 +38,15 @@ primary hardware sources), not implementation. See
   `origin/main`, remote `https://github.com/baummarder/HellFireOS.git`
   (matches the stated public repository). No uncommitted work existed to
   preserve; nothing was committed, pushed, or discarded by this audit.
-- All 11 tracked files read in full: [README](../../README.md),
-  [ROADMAP](../../ROADMAP.md), [USED_PROJECTS](../../USED_PROJECTS.md),
-  [LICENSE](../../LICENSE) (Apache-2.0), and the seven documents under
-  `docs/` (device profile, stock guide, hardware, firmware, boot process,
-  architecture, third-party tools). 645 lines of Markdown in total before
-  this audit.
-- Git history: 11 commits, 2026-12-26 to 2026-12-28. The first commit added
-  only LICENSE + README; the substantive documentation arrived 2026-12-27
-  (`5fa3a70`), followed by four research-pass commits on 2026-12-28. **Every
-  commit is documentation-only.** There are no scripts, no source files, no
-  build/configuration files, no CI, no tests, and no `.gitignore` in the
-  repository. An empty, untracked `Documentation/` directory exists locally
-  at the top level; it contains nothing and is invisible to git. It was left
-  untouched.
+- This document's original audit covered the README, roadmap, project/license
+  files, and the then-existing device, stock-guide, hardware, firmware, boot,
+  architecture, and tools documentation. Its initial file counts and history
+  observations are historical, not a description of the current repository.
+- The repository has since gained host-side scripts, configuration fragments,
+  DTS source, architecture/research reports, a `.gitignore`, and quality
+  automation. Current automated checks live in `scripts/check-docs.py`,
+  `tests/`, and `.github/workflows/quality.yml`. Proprietary firmware and
+  generated inventories remain outside the public repository.
 - External sources re-read or probed during this audit (2026-12-28): the
   current English Wikipedia *Amazon Fire TV* page; the Fire TV Bueller
   Toolkit README and its `docs/compatibility.md`; the freedreno community
@@ -66,8 +59,9 @@ primary hardware sources), not implementation. See
   a bot-challenge page to automated fetches in this audit, so wiki-sourced
   claims from earlier passes could **not** be re-verified here and are
   labelled accordingly below.
-- Internal relative links: all 30 checked programmatically; all resolve.
-  No trailing-whitespace or tab issues were found in the pre-audit tree.
+- Original audit formatting result: 30 relative links resolved, with no
+  trailing whitespace or tabs at that time. The current tree is checked by
+  `scripts/check-docs.py` and GitHub Actions.
 
 ## A. Hardware and platform (`bueller`)
 
@@ -568,3 +562,16 @@ Noted but **not** changed (record for future passes):
 
 Companion document: [NEXT_STEPS.md](NEXT_STEPS.md) — prioritised,
 evidence-based development plan with explicit gates.
+
+
+## Repository maintenance update — 2026-12-28
+
+The repository now includes a Python quality workflow and tests for the Debian
+armhf census parser. The parser was corrected to join Debian control-file
+continuation lines and to handle dependency alternatives, version-expression
+commas, architecture filtering, Pre-Depends, and virtual Provides. Its output
+is still an estimate: it does not evaluate version constraints, does not
+implement APT's full candidate-selection/architecture rules, and omits
+Recommends. The old 111.8 MiB / 152.5 MiB figures must therefore be treated as
+**superseded, unverified estimates** until the corrected script is run against
+the exact archived index and compared with debootstrap/mmdebstrap.
