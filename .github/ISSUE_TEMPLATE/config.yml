@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Read the project documentation
+    url: https://github.com/baummarder/HellFireOS#documentation
+    about: Check the current architecture, research status, roadmap, and safety gates before opening an issue.
