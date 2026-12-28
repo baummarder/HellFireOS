@@ -72,16 +72,17 @@ linked documents):
   (permanent workspace + reserved `android/`/`rootfs/` roots).
   Next milestones remain gated: blob manifest (host-only), clean-env
   build-script rerun, then G1/G2/G3-gated device steps.
-- **Phase 5 host feasibility (2026-12-28)** — all three host investigations
-  done: [vendor blob manifest](vendor-blob-manifest.md) (248 components;
-  CSV/JSON in workspace `firmware/analysis/`; hw1.3 corrections
-  applied to hardware docs), [kernel reproducibility](kernel-reproducibility.md)
-  (clean build exit 0, config hash identical, zImage differs only by
-  41 bytes: UTS_VERSION timestamp/build-number, GNU build-id, and
-  initramfs cpio mtimes), [Debian armhf census](debian-armhf-rootfs-census.md)
-  (A 111.8 MiB / B 152.5 MiB installed estimates from trixie index).
-  Next: AOSP 5.1-matching host compile exploration (no tree download
-  without approval) and G1/G2 evidence work — device steps still gated.
+- **Phase 5 host feasibility (2026-12-28)** — vendor-blob inventory
+  (248 components), kernel reproducibility analysis, and Debian armhf
+  package-census tooling were completed as host-only investigations.
+  The initial Debian size totals (A 111.8 MiB / B 152.5 MiB) are now
+  **withdrawn**: the first parser version missed folded dependency
+  continuation lines and its simplified resolver was not APT-equivalent.
+  The parser has been corrected and unit-tested; rerun against the archived
+  index and compare with debootstrap/mmdebstrap before publishing new totals.
+  See [Debian census and validation limits](debian-armhf-rootfs-census.md).
+  The internal Phase-5 label is distinct from Roadmap Stage 5 (device boot
+  experiments). G1/G2/G3 remain NOT PASSED.
 - **S-2 Partially done** — signing artefacts inventoried (package cert,
   `otacert`, RSA strings in `aboot`, TZ rollback strings, `51.1.`
   force-verify cookie observation); acceptance-path conclusion still open.
@@ -480,8 +481,19 @@ the comparison in [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) §E) happens
 | 16 | M-3 userspace spike + decision | architecture | Host first |
 | 17 | L-1 → L-2 → L-3 | usable system | Yes |
 
-The three highest-value next actions are **I-1** (primary firmware
-artefact), **I-2** (driver gap matrix), and **S-1+S-2** (stock kernel/DTB
-and signing evidence): together they attack G1 and G2 with zero device
-risk and convert most of DEVELOPMENT_STATUS's *Unknown* column into
-measurements.
+The highest-value next actions are: (1) rerun the corrected Debian census
+against the archived index and compare it with debootstrap/mmdebstrap; (2)
+complete a clean-environment kernel build reproduction; and (3) continue
+primary-source work on G1 boot acceptance and G2 board wiring. All device
+work remains blocked until G1/G2/G3 are passed.
+
+
+## Maintenance priorities — 2026-12-28
+
+1. Re-run the corrected Debian package census and validate the closure against
+   debootstrap/mmdebstrap before restoring any package-size estimate.
+2. Add/maintain CI for Python syntax, parser unit tests, and Markdown checks.
+3. Keep README, roadmap, phase reports, and this plan synchronized; internal
+   research phases must not be confused with roadmap stages.
+4. Continue host-only kernel reproducibility and primary-source G1/G2 work.
+5. Do not start device experiments while any of G1/G2/G3 remains NOT PASSED.
