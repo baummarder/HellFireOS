@@ -278,19 +278,21 @@ No Android base or distro is chosen; G1–G3 still block all device work.
 
 Three host-only investigations completed: **vendor-blob manifest**
 (248 components from the stock image incl. modem-partition firmware;
-all licences unknown-treated, manifests in workspace `firmware/analysis/`,
-summary in [vendor-blob-manifest.md](vendor-blob-manifest.md) — including
-the correction that AR6004 regular payload is hw3.0 while hw1.3 entries
-are dangling symlinks); **clean-environment kernel reproducibility**
+per-file stock-image licensing metadata is unavailable, but specific
+upstream files were hash-matched and their vendor redistribution terms
+recorded; see [vendor-blob-manifest.md](vendor-blob-manifest.md)).
+The manifest also corrected the AR6004 inventory: the regular stock payload
+is hw3.0 while hw1.3 entries are dangling symlinks. **Kernel reproducibility**
 (fresh output dir, exit 0, identical config hash/size, zImage differs in
 exactly 41 decompressed bytes = UTS_VERSION timestamp/build-number,
-GNU build-id, and initramfs cpio mtimes —
-see [kernel reproducibility](kernel-reproducibility.md)); **Debian armhf
-census** from the trixie index (Profile A 111.8 MiB / Profile B 152.5 MiB
-installed estimates; `firmware-atheros` absent from main — see
-[debian census](debian-armhf-rootfs-census.md)). Storage is not a blocker
-for either profile if a userdata-sized partition can host the rootfs
-(layout decision gated, not assumed).
+GNU build-id, and initramfs cpio mtimes; see
+[kernel reproducibility](kernel-reproducibility.md)). **Debian armhf census**
+tooling was added, but the original Profile A/B installed-size estimates
+were withdrawn after identifying a folded-field parser bug. The corrected
+parser is unit-tested; new size totals require a rerun and comparison with
+debootstrap/mmdebstrap. See [Debian census](debian-armhf-rootfs-census.md).
+No storage feasibility conclusion is currently supported by a validated
+package closure; partition decisions remain gated.
 
 ### Mainline Linux (Audit-verified this pass)
 
@@ -523,10 +525,10 @@ Noted but **not** changed (record for future passes):
   GitHub wiki/branches, GitLab renames); the postmarketOS wiki is
   bot-challenge-blocked for non-browser agents, which affects automated
   re-verification, not necessarily human readers.
-- There is no executable validation in the repository (no tests, no link
-  checker, no CI). For a docs-only repo that is acceptable today; a small
-  link/format check script is listed as a tooling task (NEXT_STEPS I-6),
-  not added by this audit under the minimal-change rule.
+- Executable validation now exists: Python parser unit tests, a Markdown
+  link/format checker, and a GitHub Actions workflow run on pushes and pull
+  requests. The checks do not replace host kernel builds or a real rootfs
+  installation test.
 
 ## Audit sources (re-read 2026-12-28)
 
