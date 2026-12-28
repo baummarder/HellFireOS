@@ -4,6 +4,16 @@ HellFireOS does not exist as a bootable system today. This document records the 
 any future implementation must satisfy and the questions that have to be answered first.
 Nothing here is a claim of progress.
 
+> **Phase 4 update (2026-12-28):** detailed designs now live alongside this
+> document — [system overview](system-overview.md) (both projects),
+> [HellFireOS/Android architecture](hellfireos-android-architecture.md),
+> [HellFireCFW/Linux architecture](hellfirecfw-linux-architecture.md),
+> [shared hardware foundation](shared-hardware-foundation.md),
+> [kernel interface strategy](kernel-interface-strategy.md), and
+> [build infrastructure](build-infrastructure.md). The constraints below
+> remain in force; the "possible approaches" list is superseded as a
+> decision record by the Phase-4 candidate evaluations (no base chosen).
+
 ## Goal
 
 An open-source alternative operating system for the first-generation Amazon Fire TV
@@ -36,20 +46,28 @@ understandable, repairable, and maintainable by its community. See the
 2. **Upstream kernel on stock boot chain** — only viable if a signed or acceptance path
    for custom kernel/ramdisk exists on target units. *Status: blocked on research
    questions 1–4 in boot-process notes.*
-3. **Community kernel trees** (postmarketOS `amazon-bueller` work; a freedreno wiki page reports a
-   `firetv-drm` kernel branch and a `bueller` defconfig) as a hardware support reference.
-   *Status: leads to evaluate; compatibility unverified.*
+3. **Community kernel trees** (postmarketOS/Nura `amazon-bueller` work — whose downstream
+   APQ8064 fork kernel was removed in November 2025 in favour of mainline kernels; a
+   freedreno wiki page reports a `firetv-drm` kernel branch (Linux 3.4.0, verified reachable
+   in the 2026-12-28 audit) and `bueller_rob_defconfig`) as a hardware support reference.
+   *Status: leads to evaluate; compatibility unverified.* See the reframed comparison in
+   [development status](../research/DEVELOPMENT_STATUS.md) §E.
 
 ## Research questions (in order)
 
 1. Partition layout, boot signing/acceptance, and rollback state on Fire OS 5.2.7.4 units.
    *Partly answered:* the eFuse downgrade barrier is reported from 2014–2015 sources (see
-   boot-process notes); the partition layout is still open.
+   boot-process notes); a 2014 single-unit GPT partition table is reported there, but the
+   5.2.7.4/revision layout is still open. Prioritised investigations:
+   [next steps](../research/NEXT_STEPS.md).
 2. Which hardware revisions exist, and how bootloader generations map to them. *Open.*
 3. Kernel/driver availability for APQ8064 + Adreno 320 in current upstream/community trees.
-   *Partly answered:* Adreno 320 is an A3xx GPU; the Freedreno stack and the MSM DRM driver are
-   mainline; the APQ8064 device tree exists in mainline. Whether a working board configuration
-   exists is still open. See [hardware notes](../research/hardware.md).
+   *Partly answered (audit-verified 2026-12-28):* Adreno 320 is an A3xx GPU; Mesa documents
+   Freedreno GLES for Adreno 2xx–6xx (Turnip Vulkan is 6xx-only); the MSM DRM driver and the
+   APQ8064 DTSI are mainline (v6.6 path `qcom/qcom-apq8064.dtsi`), but mainline has no
+   `bueller` board DTS — only flo/qs600/ifc6410/yuga boards. Whether a working board
+   configuration exists is still open. See [hardware notes](../research/hardware.md) and
+   [development status](../research/DEVELOPMENT_STATUS.md) §C.
 4. Input path: Bluetooth remote pairing and HDMI-CEC under a non-stock userspace. *Open.*
 5. Display path: HDMI output modes and HDCP expectations for a replacement compositor. *Open.*
 6. Update/recovery strategy that can never strand a user's only copy of original firmware. *Open.*

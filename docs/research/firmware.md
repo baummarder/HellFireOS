@@ -47,6 +47,16 @@ is copied from those sources; see the
   build's authorizer** on the tested unit and did not provide verified HOME interception.
   *Reported.*
 
+## Stock kernel identity (measured from the official package, 2026-12-28)
+
+Static analysis of the official 5.2.7.4 update package (see
+[firmware inventory](firmware-5.2.7.4-inventory.md)) establishes: kernel
+**Linux 3.4.0-perf** (gcc 4.8, SMP PREEMPT), `CONFIG_MACH_APQ8064_BUELLER=y`
+with ATAG parameter passing and **no appended DTB** (`CONFIG_USE_OF` unset),
+downstream FB_MSM/KGSL graphics, QDSP6 audio, WCNSS Bluetooth, and
+loadable `ath6kl_usb` WLAN / `alx` Ethernet modules. There is no stock DTB
+to extract; board-level hardware description must come from other sources.
+
 ## What this means for HellFireOS
 
 Stock-Fire-OS modification research answers questions about the *starting point* (what the

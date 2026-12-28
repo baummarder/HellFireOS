@@ -27,9 +27,29 @@ Technical documentation lives in [`docs/`](docs/):
 - [Stock Fire OS guide](docs/guides/stock-fire-os.md) — temporary root, debloating, and
   launcher research on the original Amazon system (separate from HellFireOS itself)
 - Research notes: [hardware](docs/research/hardware.md) ·
-  [firmware](docs/research/firmware.md) · [boot process](docs/research/boot-process.md)
+  [firmware](docs/research/firmware.md) · [boot process](docs/research/boot-process.md) ·
+  [firmware 5.2.7.4 inventory](docs/research/firmware-5.2.7.4-inventory.md) ·
+  [mainline APQ8064 audit](docs/research/apq8064-mainline-audit.md)
+- [Development status](docs/research/DEVELOPMENT_STATUS.md) — 2026-12-28 technical
+  audit synthesis (verified vs. reported vs. unknown) ·
+  [Next steps](docs/research/NEXT_STEPS.md) — prioritised, gated development plan
+- [Boot safety gates](docs/research/BOOT_SAFETY_GATES.md) — G1/G2/G3 all **NOT PASSED** ·
+  [Boot chain & acceptance](docs/research/boot-chain-acceptance.md) ·
+  [Signing safety case](docs/research/signing-safety-case.md) ·
+  [Fuse-readability study](docs/research/fuse-readability-study.md) ·
+  [Board wiring evidence](docs/research/board-wiring-evidence.md) — Phase-3 paper studies
 - [Architecture](docs/architecture/hellfireos-architecture.md) — constraints and open questions
+<<<<<<< Updated upstream
 - [OS paths](docs/architecture/os-paths.md) — Android-based, mainline-Linux, and stock-based options compared
+=======
+- [System overview](docs/architecture/system-overview.md) — HellFireOS (Android) +
+  HellFireCFW (Linux) as separate projects on a shared hardware foundation ·
+  [Android](docs/architecture/hellfireos-android-architecture.md) ·
+  [Linux/CFW](docs/architecture/hellfirecfw-linux-architecture.md) ·
+  [Shared hardware](docs/architecture/shared-hardware-foundation.md) ·
+  [Kernel strategy](docs/architecture/kernel-interface-strategy.md) ·
+  [Build infrastructure](docs/architecture/build-infrastructure.md)
+>>>>>>> Stashed changes
 - [Third-party tools](docs/tools/third-party-tools.md) — external projects, licenses, and status
 
 External findings are attributed and labelled by evidence level throughout (**Verified** =

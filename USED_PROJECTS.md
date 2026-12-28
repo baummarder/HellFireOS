@@ -42,14 +42,18 @@ purpose, license, and honest status: **Used** (ships in HellFireOS), **Investiga
 ### Dirty COW helper (CVE-2016-5195) — Investigated
 
 - **Upstream:** <https://github.com/timwr/CVE-2016-5195>
-- **License:** Check upstream.
+- **License:** No license file found in the timwr repository in this pass; the
+  official Dirty COW project site states its code, images and documentation are
+  public domain (CC0) — see [third-party tools](docs/tools/third-party-tools.md).
 - **Purpose:** Page-cache overlay mechanism behind temporary root on the tested build.
 - **Relation:** Mechanism studied to understand temporary-root limits; not shipped.
 
 ### postmarketOS `bueller` notes — Investigated
 
 - **Upstream:** <https://wiki.postmarketos.org/wiki/Amazon_Fire_TV_%28amazon-bueller%29>
-- **License:** Check upstream.
+- **License:** Wiki license not verified in this pass; the pmaports packaging
+  repository is GPL-3.0 (verified LICENSE file; project renamed Nura in 2026,
+  old URLs redirect) — see [third-party tools](docs/tools/third-party-tools.md).
 - **Purpose:** Community Linux-port notes for this hardware.
 - **Relation:** Research lead for kernel/driver questions; compatibility unverified.
 

@@ -7,11 +7,11 @@ when its exit questions are answered from verifiable sources.
 | Stage | Status | Exit criteria / open questions |
 | --- | --- | --- |
 | 1. Device research & documentation | In progress | Device profile with sourced specs; remaining unknowns tracked (revisions, partition layout) |
-| 2. Boot process & firmware analysis | Not started | Partition layout, signing/acceptance path, rollback/fuse state answered from primary sources — see [boot process research](docs/research/boot-process.md) |
-| 3. Development environment | Planned | Reproducible host setup for whatever codebase stage 2/4 selects |
-| 4. Kernel & driver research | In progress (GPU/SoC survey started) | APQ8064/Adreno 320 support surveyed in upstream/community trees (GPU: partly done, see [hardware notes](docs/research/hardware.md)); input/HDMI paths identified |
-| 5. Initial boot experiments | Planned | Blocked by stages 2–4; any experiment documented with recovery path first |
-| 6. Hardware support | Planned | Display, remote/input, networking, audio working under the chosen approach |
+| 2. Boot process & firmware analysis | In progress (exit criteria unmet) | Partition layout (2014 single-unit table Reported; 5.2.7.4/revision layout open), signing/acceptance path, rollback/fuse state answered from primary sources — see [boot process research](docs/research/boot-process.md), [development status](docs/research/DEVELOPMENT_STATUS.md), and [boot safety gates](docs/research/BOOT_SAFETY_GATES.md) (G1 NOT PASSED) |
+| 3. Development environment | In progress (host kernel build reproduced) | Reproducible host setup: `scripts/build-kernel.sh` builds generic + Bueller-targeted v6.6 kernels/DTBs with clang (see [kernel bring-up](docs/research/bueller-kernel-bringup.md)); clean-environment rerun still to document |
+| 4. Kernel & driver research | In progress (Phase 1: Bueller config + DTS skeleton compile) | APQ8064/Adreno 320 support surveyed; Bueller config fragment (ath6kl_usb/atl1c/pcie-qcom delta) and DTS skeleton compile (see [kernel bring-up](docs/research/bueller-kernel-bringup.md) hardware matrix); input/HDMI board wiring, BT transport, audio machine still open |
+| 5. Initial boot experiments | Planned | Blocked by stages 2–4 and gates G1 (boot acceptance), G2 (board description), G3 (recovery guarantee) — see [next steps](docs/research/NEXT_STEPS.md); any experiment documented with recovery path first |
+| 6. Hardware support | Planned | Display, remote/input, networking, audio working under the chosen approach — per-project designs in [system overview](docs/architecture/system-overview.md) (HellFireOS/Android and HellFireCFW/Linux remain separate) |
 | 7. First usable system | Planned | Daily-usable basics (boot, input, display, apps) on a sacrificial test unit |
 | 8. Long-term development | Planned | Updates, documentation, and community maintenance processes |
 

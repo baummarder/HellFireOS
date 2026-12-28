@@ -1,0 +1,9 @@
+# Python bytecode from scripts/*.py
+__pycache__/
+*.py[cod]
+
+# Kernel build outputs if a workdir inside the repo is ever chosen
+# (default workdir is outside the repo: /tmp/hellfireos-kernel)
+/build-*/
+/linux-*/
+*.dtb

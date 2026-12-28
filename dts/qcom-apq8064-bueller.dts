@@ -1,0 +1,125 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Devicetable skeleton for Amazon Fire TV (1st gen, "bueller", CL1130/AFTB).
+ *
+ * This is a host-compiled bring-up skeleton, NOT a verified board
+ * description. Provenance is marked per block:
+ *   [V] verified for bueller (device profile / stock firmware inventory)
+ *   [I] inherited SoC/reference-board pattern (qcom-apq8064-ifc6410.dts)
+ *   [?] unknown for bueller -- TODO, deliberately not guessed
+ *
+ * Do not copy ifc6410 board-specifics (gpios, regulator voltages, SDIO
+ * WLAN, SATA, camera) into this file: its hardware differs from bueller
+ * (verified differences: bueller WLAN is USB ath6kl, its only display
+ * output is HDMI, Ethernet is AR8152-B on PCIe).
+ */
+#include "qcom-apq8064-v2.0.dtsi"
+#include <dt-bindings/gpio/gpio.h>
+
+/ {
+	/* [V] product identity: Amazon Fire TV 1st gen, codename bueller.
+	 * "amazon," prefix pattern is documented in vendor-prefixes.yaml. */
+	model = "Amazon Fire TV (bueller)";
+	compatible = "amazon,bueller", "qcom,apq8064";
+
+	/* [V] 2 GiB RAM (Amazon Help/Wikipedia; Samsung K3PE0E00QM-CGC2 in
+	 * teardown unit). [I] base 0x80000000: stock boot.img kernel_addr
+	 * 0x80208000 / tags_addr 0x80200100. Overrides the dtsi placeholder. */
+	memory@0 {
+		device_type = "memory";
+		reg = <0x80000000 0x80000000>;
+	};
+
+	/* [V] standard HDMI Type-A output (teardown: HDMI 1.4b, HDCP).
+	 * Graph wiring is the SoC-generic MDP-DTV -> HDMI pattern. */
+	hdmi-out {
+		compatible = "hdmi-connector";
+		type = "a";
+
+		port {
+			hdmi_con: endpoint {
+				remote-endpoint = <&hdmi_out>;
+			};
+		};
+	};
+
+	/* [?] serial console: a 2014 community wiki reports a 1.8 V debug
+	 * UART as console=ttyHSL2,115200,n8 (Reported, single source).
+	 * Pinmux for gsbi7_serial on bueller is unknown, so no serial node
+	 * is enabled here yet and no stdout-path is set. */
+};
+
+/* [I] GPU: exact revision from the DTSI (adreno-320.2). The MSM driver
+ * itself falls back to a fixed 450 MHz OPP when no OPP table is given,
+ * so no clock/OPP values are invented here. */
+&gpu {
+	status = "okay";
+};
+
+/* [I] display path MDP -> HDMI (graph is SoC-generic).
+ * [?] supplies (core-vdda) and HPD gpio are board wiring: the ifc6410
+ * values (pm8921_hdmi_switch, tlmm gpio72) are NOT copied -- TODO. */
+&mdp {
+	status = "okay";
+};
+
+&mdp_dtv_out {
+	remote-endpoint = <&hdmi_in>;
+};
+
+&hdmi {
+	status = "okay";
+};
+
+&hdmi_in {
+	remote-endpoint = <&mdp_dtv_out>;
+};
+
+&hdmi_out {
+	remote-endpoint = <&hdmi_con>;
+};
+
+&hdmi_phy {
+	status = "okay";
+};
+
+/* [V] internal eMMC on sdcc1 (stock fstab mounts by-name partitions
+ * under /dev/block/platform/msm_sdcc.1/). */
+&sdcc1 {
+	status = "okay";
+	/* [?] vmmc/vqmmc supplies and voltages: bueller board wiring
+	 * unknown (ifc6410 pm8921_l5/s4 assignments are its own). TODO. */
+};
+
+/* [V] one external USB 2.0 Type-A port. The stock ramdisk mounts USB
+ * storage via the msm_hsusb_host device, i.e. the usb1 OTG controller
+ * in host role; enabled as host here on that evidence.
+ * [?] instance mapping for the internal QCA6234 (USB host vs HSIC)
+ * is unverified -- TODO (see kernel config fragment notes). */
+&usb1 {
+	dr_mode = "host";
+	status = "okay";
+};
+
+/*
+ * TODO (documented hardware, no accepted values yet). Node labels below
+ * are verified against the v6.6 DTSI/pins files; values are NOT:
+ * - PCIe root complex for the AR8152-B Ethernet (chip verified by
+ *   teardown/FCC-derived listings): &pcie is "qcom,pcie-apq8064" at
+ *   pci@1b500000 in the DTSI. ifc6410 perst-gpio/supply values must not
+ *   be copied; bueller routing unknown.
+ * - RPM regulator constraints (voltages are board wiring; the DTSI
+ *   defines the regulator nodes without bueller values).
+ * - Serial console: &gsbi7_serial with pinctrl labels
+ *   gsbi7_uart_2pins / gsbi7_uart_4pins exist in qcom-apq8064-pins.dtsi;
+ *   which pin set (if any) bueller wires out is unknown.
+ * - LEDs: stock ramdisk exposes bueller-error / bueller-status LED
+ *   classes; GPIO assignments unknown.
+ * - Audio: QDSP6/APR + codec chain (no mainline APQ8064 machine
+ *   driver; see configs/bueller.config notes).
+ * - Bluetooth remote input (AR3002/BT 4.0): transport under mainline
+ *   undetermined; no DTS node expected (USB/SMD device).
+ * - HDMI-CEC: stock uses kernel HDMI-panel CEC; mainline MSM HDMI in
+ *   v6.6 has no CEC adapter (checked drivers/gpu/drm/msm/hdmi/) --
+ *   driver work needed, pin wiring unknown.
+ */
