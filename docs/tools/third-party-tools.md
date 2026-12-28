@@ -19,6 +19,7 @@ integrated into HellFireOS; claiming otherwise would be inaccurate at this stage
 | Android platform tools (adb) | <https://developer.android.com/tools/adb> | Check upstream (Android SDK license) | Host-side device communication used by all documented workflows | Standard research tooling; not shipped | Considered |
 | postmarketOS `amazon-bueller` notes | <https://wiki.postmarketos.org/wiki/Amazon_Fire_TV_%28amazon-bueller%29> | Check upstream | Community Linux-port notes for this hardware | Research lead for kernel/driver questions; compatibility unverified | Investigated |
 | Historical unlock work | <https://github.com/rhcp011235/firetv_bootloader_unlock> | Check upstream | Early bootloader-unlock research for old generations | Historical context for boot-process research; not applicable to current units per reports | Investigated |
+| Freedreno (Mesa Gallium3D driver, MSM DRM kernel driver, xf86-video-freedreno) | <https://docs.mesa3d.org/drivers/freedreno.html> | Check upstream (Mesa: MIT; Linux kernel: GPL-2.0; not verified for this pass) | Open reverse-engineered graphics stack for Adreno A2xx/A3xx GPUs, including the A3xx generation used by Adreno 320 | Research reference for GPU and display-driver questions (hardware notes, stage 4); not shipped | Investigated |
 
 ## Notes
 
